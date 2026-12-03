@@ -8,6 +8,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from .services import ExchangeRateService
 
 from .models import Assinatura, Categoria, PessoaVinculada, DivisaoAssinatura
 from .forms import AssinaturaForm, VinculoForm
@@ -167,7 +168,16 @@ def listar_assinaturas(request):
 def detalhar_assinatura(request, id):
     # se não existir OU for de outro usuário, devolve página 404
     assinatura = buscar_assinatura_do_usuario(request, id)
-    return render(request, 'assinaturas/detalhar_assinatura.html', {'assinatura': assinatura})
+    contexto = {'assinatura': assinatura}
+
+    # UC10 - Conversão de moeda estrangeira: só consulta a cotação se não for em reais
+    if assinatura.moeda != 'BRL':
+        cotacao, contingencia = ExchangeRateService().obter_cotacao(assinatura.moeda)
+        contexto['cotacao'] = cotacao
+        contexto['valor_brl'] = assinatura.calcular_valor_em_brl(cotacao)
+        contexto['contingencia'] = contingencia   # True = valor de referência, não o atual
+
+    return render(request, 'assinaturas/detalhar_assinatura.html', contexto)
 
 
 # ------------------------------------------------------------------

@@ -17,7 +17,17 @@
         </dd>
 
         <dt class="col-sm-4">Valor</dt>
-        <dd class="col-sm-8">{{ assinatura.moeda }} {{ assinatura.valor }}</dd>
+                <dd class="col-sm-8">
+            {{ assinatura.moeda }} {{ assinatura.valor }}
+            {% if valor_brl %}
+                <br>
+                <small class="text-muted">&asymp; R$ {{ valor_brl }} (cotação {{ cotacao }})</small>
+                {% if contingencia %}
+                    <span class="badge text-bg-warning ms-1">cotação de contingência</span>
+                    <div class="small text-warning-emphasis">Não foi possível consultar a cotação em tempo real. Exibindo um valor de referência.</div>
+                {% endif %}
+            {% endif %}
+        </dd>
 
         <dt class="col-sm-4">Ciclo de cobrança</dt>
         <dd class="col-sm-8">{{ assinatura.get_ciclo_cobranca_display }}</dd>
