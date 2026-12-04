@@ -18,4 +18,7 @@ urlpatterns = [
     # Divisão de custos
     path('assinaturas/<int:id>/divisao/', views.dividir_assinatura, name='dividir_assinatura'),
     path('assinaturas/<int:id>/divisao/<int:id_divisao>/remover/', views.remover_vinculo, name='remover_vinculo'),
+    
+    # Relatório de gastos
+    path('relatorio/', views.relatorio, name='relatorio'),
 ]

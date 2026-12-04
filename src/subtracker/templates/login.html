@@ -3,28 +3,33 @@
 {% block titulo %}Entrar - SubTracker{% endblock %}
 
 {% block conteudo %}
-<div class="row justify-content-center">
-    <div class="col-12 col-md-8 col-lg-5 col-xl-4">
-        <div class="card p-4">
-            <h2 class="h4 text-center mb-4">Entrar</h2>
+<div class="row justify-content-center align-items-center py-2 py-md-4">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
+        <div class="card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h2 class="h4 mb-1">Entrar</h2>
+                <p class="text-muted small mb-0">Acesse sua conta para gerenciar suas assinaturas</p>
+            </div>
 
             <form method="post">
                 {% csrf_token %}
                 <div class="mb-3">
-                    <label for="email" class="form-label">E-mail</label>
-                    <input type="email" class="form-control" id="email" name="email"
-                           value="{{ email }}" required autocomplete="email">
+                    <label for="email" class="form-label fw-medium">E-mail</label>
+                    <input type="email" class="form-control form-control-lg fs-6" id="email" name="email"
+                           value="{{ email }}" placeholder="seu@email.com" required autocomplete="email">
                 </div>
-                <div class="mb-3">
-                    <label for="password" class="form-label">Senha</label>
-                    <input type="password" class="form-control" id="password" name="password"
-                           required autocomplete="current-password">
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-medium">Senha</label>
+                    <input type="password" class="form-control form-control-lg fs-6" id="password" name="password"
+                           placeholder="••••••••" required autocomplete="current-password">
                 </div>
-                <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                <button type="submit" class="btn btn-primary btn-lg fs-6 fw-medium w-100 py-2">Entrar</button>
             </form>
 
-            <p class="text-center mt-3 mb-0">
-                Ainda não tem conta? <a href="{% url 'register' %}">Cadastre-se</a>
+            <hr class="my-4 opacity-25">
+
+            <p class="text-center small text-muted mb-0">
+                Ainda não tem conta? <a href="{% url 'register' %}" class="fw-medium text-decoration-none">Cadastre-se</a>
             </p>
         </div>
     </div>

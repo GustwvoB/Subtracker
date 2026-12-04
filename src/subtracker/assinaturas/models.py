@@ -88,6 +88,26 @@ class Assinatura(models.Model):
     def esta_vencida(self):
         return self.dias_para_vencer() < 0
 
+    
+    # True se o período de teste (free trial) termina hoje ou nos próximos 'dias'
+    def trial_esta_acabando(self, dias=7):
+        if not self.eh_free_trial or self.data_limite_trial is None:
+            return False
+        diferenca = (self.data_limite_trial - date.today()).days
+        return 0 <= diferenca <= dias
+
+    # Valor por mês e por ano, na moeda da assinatura.
+    # (sem arredondar aqui: o arredondamento é feito só nos totais)
+    def valor_mensal(self):
+        if self.ciclo_cobranca == 'ANUAL':
+            return self.valor / 12   # a assinatura anual "pesa" 1/12 por mês
+        return self.valor
+
+    def valor_anual(self):
+        if self.ciclo_cobranca == 'MENSAL':
+            return self.valor * 12
+        return self.valor
+
     # Método do nosso diagrama de classes: calcularValorEmBRL(cotacao)
     def calcular_valor_em_brl(self, cotacao):
         if self.moeda == 'BRL':

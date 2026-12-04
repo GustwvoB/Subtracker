@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Relatório de gastos - SubTracker{% endblock %}
+
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Relatório de gastos</h1>
+    <!-- window.print() abre a janela de impressão do navegador (dá para salvar em PDF) -->
+    <button type="button" class="btn btn-outline-primary nao-imprimir" onclick="window.print()">Imprimir / salvar PDF</button>
+</div>
+
+<!-- Filtros do relatório (formulário GET) -->
+<form method="get" class="row g-2 mb-4 nao-imprimir">
+    <div class="col-12 col-md-4">
+        <select name="periodo" class="form-select">
+            <option value="mensal" {% if periodo == 'mensal' %}selected{% endif %}>Período: mensal</option>
+            <option value="anual" {% if periodo == 'anual' %}selected{% endif %}>Período: anual</option>
+        </select>
+    </div>
+    <div class="col-12 col-md-5">
+        <select name="categoria" class="form-select">
+            <option value="">Todas as categorias</option>
+            {% for c in categorias %}
+            <option value="{{ c.pk }}" {% if categoria_id == c.pk %}selected{% endif %}>{{ c.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-12 col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Gerar relatório</button>
+    </div>
+</form>
+
+<p class="text-muted small">
+    Emitido em {{ hoje|date:"d/m/Y" }} para {{ request.user.first_name }}.
+    Projeção {% if periodo == 'anual' %}anual{% else %}mensal{% endif %} em reais (R$) com base nas assinaturas cadastradas;
+    {% if periodo == 'mensal' %}assinaturas anuais entram divididas por 12; {% endif %}
+    valores em outras moedas são convertidos pela cotação do dia. O sistema não registra pagamentos realizados.
+</p>
+
+{% if contingencia %}
+<div class="alert alert-warning">
+    Não foi possível consultar a cotação em tempo real. Os valores em reais usam uma cotação de referência.
+</div>
+{% endif %}
+
+{% if quantidade == 0 %}
+<div class="card p-4 text-center">
+    <p class="mb-0">Nenhuma assinatura encontrada para os filtros escolhidos.</p>
+</div>
+
+{% else %}
+
+<!-- Indicadores -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card p-3 h-100">
+            <div class="text-muted small">Total {{ periodo }}</div>
+            <div class="h4 mb-0">R$ {{ total|floatformat:"2g" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card p-3 h-100">
+            <div class="text-muted small">Sua parte</div>
+            <div class="h4 mb-0">R$ {{ sua_parte|floatformat:"2g" }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card p-3 h-100">
+            <div class="text-muted small">Assinaturas</div>
+            <div class="h4 mb-0">{{ quantidade }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card p-3 h-100">
+            <div class="text-muted small">Maior gasto</div>
+            <div class="h6 mb-0">{{ maior.assinatura.nome_servico }}</div>
+            <div class="small">R$ {{ maior.total|floatformat:"2g" }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Uma tabela por categoria, com subtotal -->
+{% for grupo in grupos %}
+<div class="card mb-4">
+    <div class="card-header bg-white">
+        <span class="cor-categoria" style="--cor: {{ grupo.cor }}">&#x25CF;</span>
+        <strong>{{ grupo.nome }}</strong>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Cobrança</th>
+                    <th class="text-end">Total (R$)</th>
+                    <th class="text-end">Sua parte (R$)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for linha in grupo.linhas %}
+                <tr>
+                    <td>{{ linha.assinatura.nome_servico }}</td>
+                    <td>{{ linha.assinatura.moeda }} {{ linha.assinatura.valor }} ({{ linha.assinatura.get_ciclo_cobranca_display|lower }})</td>
+                    <td class="text-end">{{ linha.total|floatformat:"2g" }}</td>
+                    <td class="text-end">{{ linha.sua_parte|floatformat:"2g" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="fw-semibold">
+                    <td colspan="2">Subtotal</td>
+                    <td class="text-end">{{ grupo.total|floatformat:"2g" }}</td>
+                    <td class="text-end">{{ grupo.sua_parte|floatformat:"2g" }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% endfor %}
+
+{% endif %}
+{% endblock %}

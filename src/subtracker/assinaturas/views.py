@@ -9,6 +9,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from .services import ExchangeRateService
+from .resumo import montar_resumo, montar_relatorio
 
 from .models import Assinatura, Categoria, PessoaVinculada, DivisaoAssinatura
 from .forms import AssinaturaForm, VinculoForm
@@ -100,9 +101,11 @@ def logout_view(request):
 # ------------------------------------------------------------------
 # UC08 - Dashboard (por enquanto só uma tela de boas-vindas)
 # ------------------------------------------------------------------
-@login_required(login_url='login')  # sem login, manda para a tela de login
+@login_required(login_url='login')
 def dashboard(request):
-    return render(request, 'assinaturas/dashboard.html', {})
+    # todos os números do painel são calculados em resumo.py
+    contexto = montar_resumo(request.user)
+    return render(request, 'assinaturas/dashboard.html', contexto)
 
 
 # Função auxiliar usada pelas views que recebem o número (id) de uma assinatura na URL.
@@ -286,3 +289,31 @@ def remover_vinculo(request, id, id_divisao):
         assinatura.recalcular_divisoes()   # os que ficaram passam a pagar mais
         messages.success(request, 'Pessoa removida da divisão.')
     return redirect('dividir_assinatura', id=assinatura.pk)
+
+
+# ------------------------------------------------------------------
+# UC11 - Gerar Relatório de Gastos
+# ------------------------------------------------------------------
+@login_required(login_url='login')
+def relatorio(request):
+    # Período do relatório: 'mensal' (padrão) ou 'anual'
+    periodo = request.GET.get('periodo', 'mensal')
+    if periodo != 'anual':
+        periodo = 'mensal'
+
+    assinaturas = Assinatura.objects.filter(usuario=request.user)
+
+    # Filtro opcional por categoria (mesmos cuidados da listagem)
+    categoria_id = request.GET.get('categoria', '')
+    if categoria_id.isdigit() and len(categoria_id) <= 9:
+        categoria_id = int(categoria_id)
+        assinaturas = assinaturas.filter(categoria=categoria_id)
+    else:
+        categoria_id = None
+
+    contexto = montar_relatorio(assinaturas, periodo)
+    contexto['periodo'] = periodo
+    contexto['categoria_id'] = categoria_id
+    contexto['categorias'] = Categoria.objects.all()
+    contexto['hoje'] = date.today()
+    return render(request, 'assinaturas/relatorio.html', contexto)
