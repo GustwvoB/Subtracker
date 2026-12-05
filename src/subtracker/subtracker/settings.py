@@ -154,7 +154,8 @@ MAILERS = {
 # Cache em memória (LocMemCache): guarda a cotação do câmbio por 1 hora
 CACHES = {
     'default': {
-        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'subtracker_cache',
     }
 }
 
