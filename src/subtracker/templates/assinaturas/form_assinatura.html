@@ -6,15 +6,16 @@
 <div class="row justify-content-center py-2">
     <div class="col-12 col-lg-8">
         <div class="mb-3">
-            <a href="{% url 'listar_assinaturas' %}" class="text-decoration-none small text-muted">
+            <a href="{% url 'listar_assinaturas' %}" class="text-decoration-none small texto-suave">
                 ← Voltar para assinaturas
             </a>
         </div>
 
         <div class="card p-4 p-md-5">
             <div class="mb-4">
+                <div class="subtitulo-destaque mb-1">Assinaturas</div>
                 <h1 class="h4 mb-1">{% if editar %}Alterar{% else %}Nova{% endif %} assinatura</h1>
-                <p class="text-muted small mb-0">
+                <p class="texto-suave small mb-0">
                     {% if editar %}Atualize os dados do serviço recorrente abaixo{% else %}Preencha os dados do serviço recorrente que deseja acompanhar{% endif %}
                 </p>
             </div>
@@ -24,7 +25,7 @@
 
                 <!-- Erros que envolvem mais de um campo (ex.: free trial sem data) -->
                 {% if form.non_field_errors %}
-                <div class="alert alert-danger mb-4">{{ form.non_field_errors }}</div>
+                <div class="alert alert-danger border-0 mb-4">{{ form.non_field_errors }}</div>
                 {% endif %}
 
                 <div class="row g-3 mb-3">
@@ -64,7 +65,7 @@
                     {{ form.data_vencimento.errors }}
                 </div>
 
-                <div class="p-3 rounded-3 bg-light border mb-4">
+                <div class="p-3 p-md-4 rounded-3 border border-secondary border-opacity-25 mb-4" style="background-color: var(--cor-superficie-alta);">
                     <div class="form-check mb-3">
                         {{ form.eh_free_trial }}
                         {{ form.eh_free_trial.label_tag }}
@@ -74,12 +75,12 @@
                     <div>
                         {{ form.data_limite_trial.label_tag }}
                         {{ form.data_limite_trial }}
-                        <div class="form-text">Preencha somente se estiver em período de teste.</div>
+                        <div class="form-text texto-suave">Preencha somente se estiver em período de teste.</div>
                         {{ form.data_limite_trial.errors }}
                     </div>
                 </div>
 
-                <hr class="my-4 opacity-25">
+                <hr class="my-4 border-secondary border-opacity-25">
 
                 <div class="d-flex flex-column flex-sm-row justify-content-end gap-2">
                     <a href="{% url 'listar_assinaturas' %}" class="btn btn-outline-secondary px-4">Cancelar</a>

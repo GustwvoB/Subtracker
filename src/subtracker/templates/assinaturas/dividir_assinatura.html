@@ -3,52 +3,53 @@
 {% block titulo %}Divisão de custos - SubTracker{% endblock %}
 
 {% block conteudo %}
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
     <div>
+        <div class="subtitulo-destaque mb-1">Assinaturas</div>
         <h1 class="h3 mb-1">Divisão de custos</h1>
-        <p class="text-muted mb-0">
-            {{ assinatura.nome_servico }} &mdash; {{ assinatura.moeda }} {{ assinatura.valor }}
+        <p class="texto-suave mb-0">
+            {{ assinatura.nome_servico }} — {{ assinatura.moeda }} {{ assinatura.valor }}
             ({{ assinatura.get_ciclo_cobranca_display }})
         </p>
     </div>
-    <a href="{% url 'detalhar_assinatura' assinatura.pk %}" class="btn btn-outline-secondary">&larr; Voltar</a>
+    <a href="{% url 'detalhar_assinatura' assinatura.pk %}" class="btn btn-outline-secondary">← Voltar</a>
 </div>
 
 <div class="row g-4">
 
     <!-- Coluna da esquerda: quem participa e quanto cada um paga -->
     <div class="col-12 col-lg-7">
-        <div class="card">
+        <div class="card overflow-hidden">
             <div class="table-responsive">
-                <table class="table align-middle mb-0">
+                <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
                     <thead>
-                        <tr>
-                            <th>Participante</th>
-                            <th>Cota</th>
-                            <th>Valor</th>
-                            <th class="text-end">Ações</th>
+                        <tr class="small text-uppercase texto-suave border-bottom border-secondary border-opacity-25" style="background-color: var(--cor-superficie-alta);">
+                            <th class="ps-4 py-3">Participante</th>
+                            <th class="py-3">Cota</th>
+                            <th class="py-3">Valor</th>
+                            <th class="text-end pe-4 py-3">Ações</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="border-top-0">
                         <!-- O dono da assinatura sempre participa -->
-                        <tr>
-                            <td>Você ({{ request.user.first_name }})</td>
-                            <td>{{ assinatura.percentual_do_dono }}%</td>
-                            <td>{{ assinatura.moeda }} {{ assinatura.valor_do_dono }}</td>
-                            <td></td>
+                        <tr class="border-bottom border-secondary border-opacity-25">
+                            <td class="ps-4 py-3 fw-medium">Você ({{ request.user.first_name }})</td>
+                            <td class="py-3">{{ assinatura.percentual_do_dono }}%</td>
+                            <td class="py-3 fw-medium">{{ assinatura.moeda }} {{ assinatura.valor_do_dono }}</td>
+                            <td class="text-end pe-4 py-3"></td>
                         </tr>
 
                         {% for d in assinatura.divisoes.all %}
-                        <tr>
-                            <td>
-                                {{ d.pessoa.nome }}
-                                {% if d.pessoa.email %}<br><small class="text-muted">{{ d.pessoa.email }}</small>{% endif %}
+                        <tr class="border-bottom border-secondary border-opacity-25">
+                            <td class="ps-4 py-3">
+                                <div class="fw-medium">{{ d.pessoa.nome }}</div>
+                                {% if d.pessoa.email %}<small class="texto-suave">{{ d.pessoa.email }}</small>{% endif %}
                             </td>
-                            <td>{{ d.percentual_cota }}%</td>
-                            <td>{{ assinatura.moeda }} {{ d.valor_da_cota }}</td>
-                            <td class="text-end">
+                            <td class="py-3">{{ d.percentual_cota }}%</td>
+                            <td class="py-3 fw-medium">{{ assinatura.moeda }} {{ d.valor_da_cota }}</td>
+                            <td class="text-end pe-4 py-3">
                                 <!-- Remover é um formulário POST (com token CSRF), não um link -->
-                                <form method="post" action="{% url 'remover_vinculo' assinatura.pk d.pk %}">
+                                <form method="post" action="{% url 'remover_vinculo' assinatura.pk d.pk %}" class="d-inline">
                                     {% csrf_token %}
                                     <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
                                 </form>
@@ -61,7 +62,7 @@
         </div>
 
         {% if not assinatura.divisoes.all %}
-        <p class="text-muted small mt-2">Ninguém foi vinculado ainda: você paga 100% desta assinatura.</p>
+        <p class="texto-suave small mt-2 mb-0">Ninguém foi vinculado ainda: você paga 100% desta assinatura.</p>
         {% endif %}
     </div>
 
@@ -85,12 +86,12 @@
                     {{ form.email.errors }}
                 </div>
 
-                <p class="text-muted small">
+                <p class="texto-suave small">
                     Tipo de divisão: <strong>igualitária</strong>. Todos os participantes
                     (incluindo você) pagam a mesma parte, calculada automaticamente.
                 </p>
 
-                <button type="submit" class="btn btn-primary w-100">Adicionar</button>
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">Adicionar</button>
             </form>
         </div>
     </div>

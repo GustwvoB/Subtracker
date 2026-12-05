@@ -5,7 +5,7 @@
 {% block conteudo %}
 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
     <div>
-        <span class="text-muted small d-block mb-1">Detalhes da assinatura</span>
+        <span class="subtitulo-destaque d-block mb-1">Detalhes da assinatura</span>
         <h1 class="h3 mb-0">{{ assinatura.nome_servico }}</h1>
     </div>
     <a href="{% url 'listar_assinaturas' %}" class="btn btn-outline-secondary">← Voltar</a>
@@ -13,7 +13,7 @@
 
 <div class="card p-4 p-md-5">
     <dl class="row g-3 mb-0">
-        <dt class="col-sm-4 text-muted fw-medium">Categoria</dt>
+        <dt class="col-sm-4 texto-suave fw-medium">Categoria</dt>
         <dd class="col-sm-8 mb-0">
             <span class="d-inline-flex align-items-center gap-1">
                 <span class="cor-categoria" style="--cor: {{ assinatura.categoria.cor_identificacao|default:'#636E72' }}">●</span>
@@ -21,24 +21,24 @@
             </span>
         </dd>
 
-        <dt class="col-sm-4 text-muted fw-medium">Valor</dt>
+        <dt class="col-sm-4 texto-suave fw-medium">Valor</dt>
         <dd class="col-sm-8 mb-0">
             <span class="fw-semibold">{{ assinatura.moeda }} {{ assinatura.valor }}</span>
             {% if valor_brl %}
                 <div class="mt-1">
-                    <small class="text-muted">≈ R$ {{ valor_brl }} (cotação {{ cotacao }})</small>
+                    <small class="texto-suave">≈ R$ {{ valor_brl }} (cotação {{ cotacao }})</small>
                     {% if contingencia %}
                         <span class="badge text-bg-warning ms-1">cotação de contingência</span>
-                        <div class="small text-warning-emphasis mt-1">Não foi possível consultar a cotação em tempo real. Exibindo um valor de referência.</div>
+                        <div class="small text-warning mt-1">Não foi possível consultar a cotação em tempo real. Exibindo um valor de referência.</div>
                     {% endif %}
                 </div>
             {% endif %}
         </dd>
 
-        <dt class="col-sm-4 text-muted fw-medium">Ciclo de cobrança</dt>
+        <dt class="col-sm-4 texto-suave fw-medium">Ciclo de cobrança</dt>
         <dd class="col-sm-8 mb-0">{{ assinatura.get_ciclo_cobranca_display }}</dd>
 
-        <dt class="col-sm-4 text-muted fw-medium">Próximo vencimento</dt>
+        <dt class="col-sm-4 texto-suave fw-medium">Próximo vencimento</dt>
         <dd class="col-sm-8 mb-0">
             <span>{{ assinatura.data_vencimento|date:"d/m/Y" }}</span>
             {% if assinatura.esta_vencida %}
@@ -50,12 +50,12 @@
             {% endif %}
         </dd>
 
-        <dt class="col-sm-4 text-muted fw-medium">Período de teste</dt>
+        <dt class="col-sm-4 texto-suave fw-medium">Período de teste</dt>
         <dd class="col-sm-8 mb-0">
             {% if assinatura.eh_free_trial %}
                 <span class="fw-medium">Sim</span>, até {{ assinatura.data_limite_trial|date:"d/m/Y" }}
             {% else %}
-                <span class="text-muted">Não</span>
+                <span class="texto-suave">Não</span>
             {% endif %}
         </dd>
     </dl>
@@ -65,7 +65,7 @@
 <div class="card p-4 mt-4">
     <div class="d-flex justify-content-between align-items-center gap-2">
         <h2 class="h5 mb-0">Divisão de custos</h2>
-        <a href="{% url 'dividir_assinatura' assinatura.pk %}" class="btn btn-sm btn-outline-primary fw-medium">Gerenciar divisão</a>
+        <a href="{% url 'dividir_assinatura' assinatura.pk %}" class="btn btn-primary fw-medium px-4">Gerenciar divisão</a>
     </div>
     {% if assinatura.divisoes.all %}
         <p class="mb-0 mt-3">
@@ -73,7 +73,7 @@
             Sua parte: <span class="fw-semibold">{{ assinatura.moeda }} {{ assinatura.valor_do_dono }}</span>.
         </p>
     {% else %}
-        <p class="text-muted mb-0 mt-3">Esta assinatura não é dividida com ninguém.</p>
+        <p class="texto-suave mb-0 mt-3">Esta assinatura não é dividida com ninguém.</p>
     {% endif %}
 </div>
 

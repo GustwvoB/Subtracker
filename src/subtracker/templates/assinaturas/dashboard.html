@@ -3,51 +3,64 @@
 {% block titulo %}Dashboard - SubTracker{% endblock %}
 
 {% block conteudo %}
-<h1 class="h3 mb-4">Dashboard</h1>
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+        <div class="subtitulo-destaque mb-1">Visão geral</div>
+        <h1 class="h3 mb-0">Dashboard</h1>
+        <p class="texto-suave small mb-0">Resumo dos seus gastos recorrentes, vencimentos e categorias</p>
+    </div>
+    {% if quantidade != 0 %}
+    <a href="{% url 'cadastrar_assinatura' %}" class="btn btn-primary fw-medium px-3 py-2">
+        Nova assinatura
+    </a>
+    {% endif %}
+</div>
 
 {% if quantidade == 0 %}
 <!-- Usuário novo, sem nenhuma assinatura -->
-<div class="card p-4 text-center">
-    <p class="mb-2">Você ainda não cadastrou nenhuma assinatura.</p>
-    <div><a href="{% url 'cadastrar_assinatura' %}" class="btn btn-primary">Cadastrar a primeira</a></div>
+<div class="card p-4 p-md-5 text-center">
+    <p class="texto-suave mb-3">Você ainda não cadastrou nenhuma assinatura.</p>
+    <div><a href="{% url 'cadastrar_assinatura' %}" class="btn btn-primary px-4 py-2">Cadastrar a primeira</a></div>
 </div>
 
 {% else %}
 
 {% if contingencia %}
-<div class="alert alert-warning">
+<div class="alert alert-warning border-0">
     Não foi possível consultar a cotação em tempo real. Os valores em reais usam uma cotação de referência.
 </div>
 {% endif %}
 
 {% if vencidas %}
-<div class="alert alert-danger">
+<div class="alert alert-danger border-0">
     Você tem {{ vencidas }} assinatura(s) com a data de vencimento atrasada.
-    <a href="{% url 'listar_assinaturas' %}?status=vencidas">Ver e atualizar</a>
+    <a href="{% url 'listar_assinaturas' %}?status=vencidas" class="fw-semibold">Ver e atualizar</a>
 </div>
 {% endif %}
 
 <!-- Cartões de totais (valores em reais) -->
 <div class="row g-3 mb-4">
     <div class="col-12 col-md-4">
-        <div class="card p-3 h-100">
-            <div class="text-muted small">Gasto mensal</div>
-            <div class="h3 mb-0">R$ {{ total_mensal|floatformat:"2g" }}</div>
-            <div class="text-muted small">Sua parte: R$ {{ sua_parte_mensal|floatformat:"2g" }}</div>
+        <div class="card p-4 h-100">
+            <div class="texto-suave small mb-1">Gasto mensal</div>
+            <div class="h3 fw-bold mb-2">R$ {{ total_mensal|floatformat:"2g" }}</div>
+            <div class="texto-suave small">Sua parte: <span class="fw-medium">R$ {{ sua_parte_mensal|floatformat:"2g" }}</span></div>
         </div>
     </div>
     <div class="col-12 col-md-4">
-        <div class="card p-3 h-100">
-            <div class="text-muted small">Gasto anual (estimado)</div>
-            <div class="h3 mb-0">R$ {{ total_anual|floatformat:"2g" }}</div>
-            <div class="text-muted small">Sua parte: R$ {{ sua_parte_anual|floatformat:"2g" }}</div>
+        <div class="card p-4 h-100">
+            <div class="texto-suave small mb-1">Gasto anual (estimado)</div>
+            <div class="h3 fw-bold mb-2">R$ {{ total_anual|floatformat:"2g" }}</div>
+            <div class="texto-suave small">Sua parte: <span class="fw-medium">R$ {{ sua_parte_anual|floatformat:"2g" }}</span></div>
         </div>
     </div>
     <div class="col-12 col-md-4">
-        <div class="card p-3 h-100">
-            <div class="text-muted small">Assinaturas ativas</div>
-            <div class="h3 mb-0">{{ quantidade }}</div>
-            <a href="{% url 'listar_assinaturas' %}" class="small">Ver todas</a>
+        <div class="card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="texto-suave small mb-1">Assinaturas ativas</div>
+                <div class="h3 fw-bold mb-2">{{ quantidade }}</div>
+            </div>
+            <a href="{% url 'listar_assinaturas' %}" class="small fw-medium text-decoration-none">Ver todas</a>
         </div>
     </div>
 </div>
@@ -61,22 +74,22 @@
             {% if proximos %}
             <ul class="list-group list-group-flush">
                 {% for item in proximos %}
-                <li class="list-group-item alerta-vencimento d-flex justify-content-between align-items-center">
+                <li class="list-group-item bg-transparent text-reset border-secondary border-opacity-25 alerta-vencimento px-3 py-3 d-flex justify-content-between align-items-center">
                     <div>
-                        <a href="{% url 'detalhar_assinatura' item.assinatura.pk %}">{{ item.assinatura.nome_servico }}</a>
-                        <div class="small text-muted">{{ item.assinatura.data_vencimento|date:"d/m/Y" }}</div>
+                        <a href="{% url 'detalhar_assinatura' item.assinatura.pk %}" class="fw-semibold text-decoration-none">{{ item.assinatura.nome_servico }}</a>
+                        <div class="small texto-suave">{{ item.assinatura.data_vencimento|date:"d/m/Y" }}</div>
                     </div>
                     <div class="text-end">
                         <span class="badge" style="background-color: var(--cor-alerta)">
                             {% if item.dias == 0 %}Hoje{% else %}Em {{ item.dias }} dia(s){% endif %}
                         </span>
-                        <div class="small">R$ {{ item.valor_brl|floatformat:"2g" }}</div>
+                        <div class="small fw-medium mt-1">R$ {{ item.valor_brl|floatformat:"2g" }}</div>
                     </div>
                 </li>
                 {% endfor %}
             </ul>
             {% else %}
-            <p class="text-muted mb-0">Nenhuma assinatura vence nos próximos 7 dias.</p>
+            <p class="texto-suave mb-0">Nenhuma assinatura vence nos próximos 7 dias.</p>
             {% endif %}
         </div>
 
@@ -85,10 +98,10 @@
             {% if trials %}
             <ul class="list-group list-group-flush">
                 {% for item in trials %}
-                <li class="list-group-item alerta-vencimento d-flex justify-content-between align-items-center">
+                <li class="list-group-item bg-transparent text-reset border-secondary border-opacity-25 alerta-vencimento px-3 py-3 d-flex justify-content-between align-items-center">
                     <div>
-                        <a href="{% url 'detalhar_assinatura' item.assinatura.pk %}">{{ item.assinatura.nome_servico }}</a>
-                        <div class="small text-muted">Teste até {{ item.assinatura.data_limite_trial|date:"d/m/Y" }}</div>
+                        <a href="{% url 'detalhar_assinatura' item.assinatura.pk %}" class="fw-semibold text-decoration-none">{{ item.assinatura.nome_servico }}</a>
+                        <div class="small texto-suave">Teste até {{ item.assinatura.data_limite_trial|date:"d/m/Y" }}</div>
                     </div>
                     <span class="badge" style="background-color: var(--cor-alerta)">
                         {% if item.dias == 0 %}Termina hoje{% else %}Em {{ item.dias }} dia(s){% endif %}
@@ -97,7 +110,7 @@
                 {% endfor %}
             </ul>
             {% else %}
-            <p class="text-muted mb-0">Nenhum período de teste termina nos próximos 7 dias.</p>
+            <p class="texto-suave mb-0">Nenhum período de teste termina nos próximos 7 dias.</p>
             {% endif %}
         </div>
     </div>
@@ -108,12 +121,12 @@
             <h2 class="h5 mb-3">Gasto mensal por categoria</h2>
             {% for item in categorias %}
             <div class="mb-3">
-                <div class="d-flex justify-content-between">
-                    <span>
-                        <span class="cor-categoria" style="--cor: {{ item.cor }}">&#x25CF;</span>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-medium">
+                        <span class="cor-categoria me-1" style="--cor: {{ item.cor }}">●</span>
                         {{ item.nome }}
                     </span>
-                    <span>R$ {{ item.total|floatformat:"2g" }} ({{ item.percentual|floatformat:0 }}%)</span>
+                    <span class="small texto-suave">R$ {{ item.total|floatformat:"2g" }} ({{ item.percentual|floatformat:0 }}%)</span>
                 </div>
                 <!-- <progress> é uma barra pronta do HTML5: value é a porcentagem (0 a 100) -->
                 <progress class="barra-categoria" style="--cor: {{ item.cor }}" value="{{ item.barra }}" max="100"></progress>
@@ -124,7 +137,7 @@
 </div>
 
 <div class="mt-4">
-    <a href="{% url 'relatorio' %}" class="btn btn-outline-primary">Ver relatório completo</a>
+    <a href="{% url 'relatorio' %}" class="btn btn-relatorio-acao fw-medium">Ver relatório completo</a>
 </div>
 
 {% endif %}

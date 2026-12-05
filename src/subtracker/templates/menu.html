@@ -1,6 +1,46 @@
-<!-- Itens do menu. Vamos acrescentar mais links a cada passo do projeto. -->
-<ul class="navbar-nav me-auto mb-2 mb-lg-0">
-    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
-    <li class="nav-item"><a class="nav-link" href="{% url 'listar_assinaturas' %}">Assinaturas</a></li>
-    <li class="nav-item"><a class="nav-link" href="{% url 'relatorio' %}">Relatório</a></li>
-</ul>
+{% load static %}
+<!-- Itens do menu lateral. Vamos acrescentar mais links a cada passo do projeto. -->
+<aside class="sidebar-subtracker d-flex flex-column justify-content-between p-3">
+    <div>
+        <a class="navbar-brand d-flex align-items-center gap-2 px-2 py-2 mb-3 text-decoration-none" href="{% url 'dashboard' %}">
+            <img src="{% static 'images/logo.png' %}" alt="Logo do SubTracker" width="34" height="34">
+            <span><span class="marca-sub">Sub</span><span class="marca-tracker">Tracker</span></span>
+        </a>
+
+        <div class="sidebar-secao px-2 mb-2">Menu</div>
+        <ul class="nav flex-column gap-1">
+            <li class="nav-item">
+                <a class="nav-link sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+                   href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link sidebar-link {% if request.resolver_match.url_name == 'listar_assinaturas' %}active{% endif %}"
+                   href="{% url 'listar_assinaturas' %}">
+                    Assinaturas
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link sidebar-link {% if request.resolver_match.url_name == 'relatorio' %}active{% endif %}"
+                   href="{% url 'relatorio' %}">
+                    Relatório
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    {% if request.user.is_authenticated %}
+    <div class="sidebar-conta pt-3 mt-4">
+        <div class="px-2 mb-2">
+            <div class="fw-semibold small text-truncate">
+                {% if request.user.first_name %}{{ request.user.first_name }}{% else %}{{ request.user.username }}{% endif %}
+            </div>
+            {% if request.user.email %}
+            <div class="texto-suave small text-truncate">{{ request.user.email }}</div>
+            {% endif %}
+        </div>
+        <a class="btn btn-outline-secondary btn-sm w-100" href="{% url 'logout' %}">Sair</a>
+    </div>
+    {% endif %}
+</aside>

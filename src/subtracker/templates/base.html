@@ -18,48 +18,57 @@
     <link href="{% static 'css/subtracker.css' %}" rel="stylesheet">
 
     <!-- Ícone da aba do navegador -->
-    <link rel="icon" href="{% static 'images/logo.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'images/logo.png' %}" type="image/svg+xml">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-    <!-- Barra de navegação (navbar do Bootstrap) -->
-    <nav class="navbar navbar-expand-lg bg-white">
+    {% if not request.user.is_authenticated %}
+    <!-- Cabeçalho superior nas telas públicas (login e cadastro) -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'dashboard' %}">
-                <img src="{% static 'images/logo.svg' %}" alt="Logo do SubTracker" width="36" height="36">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'login' %}">
+                <img src="{% static 'images/logo.png' %}" alt="Logo do SubTracker" width="36" height="36">
                 <span><span class="marca-sub">Sub</span><span class="marca-tracker">Tracker</span></span>
             </a>
-
-            {% if request.user.is_authenticated %}
-            <!-- Botão "hambúrguer" que aparece só em telas pequenas -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="menuPrincipal">
-                {% include 'menu.html' %}
-                <span class="navbar-text me-3">
-                    Olá, {% if request.user.first_name %}{{ request.user.first_name }}{% else %}{{ request.user.username }}{% endif %}
-                </span>
-                <a class="btn btn-outline-secondary btn-sm" href="{% url 'logout' %}">Sair</a>
-            </div>
-            {% endif %}
         </div>
     </nav>
+    {% endif %}
 
-    <!-- Mensagens de sucesso/erro (success, error...) -->
-    {% include 'messages.html' %}
+    <div class="{% if request.user.is_authenticated %}d-flex flex-column flex-lg-row flex-grow-1{% else %}container flex-grow-1 py-4{% endif %}">
+        {% if request.user.is_authenticated %}
+            {% include 'menu.html' %}
+        {% endif %}
 
-    <!-- Conteúdo de cada página entra aqui -->
-    <main class="container flex-grow-1 py-4">
-        {% block conteudo %}{% endblock %}
-    </main>
+        <!-- Conteúdo de cada página entra aqui -->
+        <main class="{% if request.user.is_authenticated %}flex-grow-1 p-3 p-md-4 p-lg-5{% else %}flex-grow-1{% endif %}">
+            <div class="{% if request.user.is_authenticated %}container-fluid px-0{% endif %}">
+                {% include 'messages.html' %}
+                {% block conteudo %}{% endblock %}
+            </div>
+        </main>
+    </div>
 
-    <footer class="text-center py-3 text-muted small border-top bg-white">
-        &copy; 2026 SubTracker &mdash; Projeto acadêmico de Desenvolvimento Web (UniCEUB)
+    {% if not request.user.is_authenticated %}
+    <!-- Rodapé apenas nas telas públicas (login e cadastro) -->
+    <footer class="footer-subtracker text-center py-3 small">
+        © 2026 SubTracker
     </footer>
+    {% endif %}
 
     <!-- Bootstrap JS (necessário para o menu hambúrguer e o fechar dos alertas) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Fecha automaticamente as mensagens após 4 segundos -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const alertas = document.querySelectorAll('.alerta-auto-fechar');
+            alertas.forEach(function (alerta) {
+                setTimeout(function () {
+                    const instancia = bootstrap.Alert.getOrCreateInstance(alerta);
+                    instancia.close();
+                }, 4000);
+            });
+        });
+    </script>
 </body>
 </html>

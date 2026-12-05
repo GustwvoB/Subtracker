@@ -1,23 +1,29 @@
 /* ============================================================
-   Identidade visual do SubTracker
-   Paleta e fontes definidas no documento de Protótipos/Identidade
+   Identidade visual do SubTracker (Dark Mode Equilibrado)
+   Base neutra + Índigo (ações) + Turquesa & Âmbar (acentos)
    ============================================================ */
 
-/* Variáveis CSS (:root) - mudar a cor aqui muda o site inteiro */
 :root {
-    --cor-primaria: #6C5CE7;          /* Roxo SaaS: botões, links, foco */
-    --cor-primaria-escura: #5A4BD1;   /* versão mais escura para :hover */
-    --cor-secundaria: #2D3436;        /* Azul marinho: títulos */
-    --cor-fundo: #F8F9FA;             /* fundo geral */
-    --cor-texto: #1E293B;             /* texto principal */
-    --cor-alerta: #E17055;            /* vencimento próximo */
-    --cor-sucesso: #00B894;           /* status ativo */
+    --cor-primaria: #7C6CF0;          /* Índigo: botões principais, foco e menu ativo */
+    --cor-primaria-escura: #6655E0;   /* hover dos botões */
+    --cor-primaria-clara: #A296FA;    /* links e realces */
+    --cor-acento: #2DD4BF;            /* Turquesa: subtítulos e destaques financeiros */
+    --cor-secundaria: #F8FAFC;        /* títulos claros */
+    --cor-fundo: #191C24;             /* base grafite neutra e suave */
+    --cor-superficie: #222631;        /* cards, menu lateral e superfícies */
+    --cor-superficie-alta: #2B303E;   /* inputs, hover e cabeçalhos internos */
+    --cor-borda: rgba(203, 213, 225, 0.14); /* borda neutra sutil */
+    --cor-texto: #E6EAF0;             /* texto principal */
+    --cor-texto-suave: #9CA6B8;       /* textos secundários / legendas */
+    --cor-alerta: #F59E0B;            /* Âmbar: vencimento próximo */
+    --cor-sucesso: #10B981;           /* Esmeralda: status ativo */
 }
 
 body {
-    font-family: 'Inter', sans-serif;        /* corpo do texto */
+    font-family: 'Inter', sans-serif;
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
+    line-height: 1.5;
 }
 
 /* Títulos e nome da marca usam Poppins */
@@ -25,13 +31,31 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
     color: var(--cor-secundaria);
+    letter-spacing: -0.01em;
 }
 
-a { color: var(--cor-primaria); }
-a:hover { color: var(--cor-primaria-escura); }
+a {
+    color: var(--cor-primaria-clara);
+    transition: color 0.2s ease;
+}
 
-/* O Bootstrap pinta os botões usando variáveis --bs-btn-*.
-   Aqui só trocamos os valores pelas cores da nossa marca. */
+a:hover {
+    color: var(--cor-acento);
+}
+
+.texto-suave {
+    color: var(--cor-texto-suave);
+}
+
+/* Subtítulo em turquesa para criar contraste com o roxo/índigo */
+.subtitulo-destaque {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cor-acento);
+}
+
 .btn-primary {
     --bs-btn-bg: var(--cor-primaria);
     --bs-btn-border-color: var(--cor-primaria);
@@ -41,34 +65,234 @@ a:hover { color: var(--cor-primaria-escura); }
     --bs-btn-active-border-color: var(--cor-primaria-escura);
     --bs-btn-disabled-bg: var(--cor-primaria);
     --bs-btn-disabled-border-color: var(--cor-primaria);
-    --bs-btn-focus-shadow-rgb: 108, 92, 231;
+    --bs-btn-focus-shadow-rgb: 124, 108, 240;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
-/* Cartões com cantos arredondados e sombra suave (proposta "Clean & Tech SaaS") */
+.btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+.btn-login-primario {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(124, 108, 240, 0.26);
+}
+
+.btn-login-primario:hover {
+    box-shadow: 0 10px 24px rgba(124, 108, 240, 0.36);
+}
+
+/* Botão secundário com acento turquesa para diferenciar da ação primária */
+.btn-relatorio-acao {
+    background-color: var(--cor-superficie);
+    color: var(--cor-acento);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    border-radius: 10px;
+    padding: 0.55rem 1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-relatorio-acao:hover {
+    background-color: rgba(45, 212, 191, 0.14);
+    border-color: var(--cor-acento);
+    color: var(--cor-secundaria);
+    transform: translateY(-1px);
+}
+
+.btn-acao-ver {
+    background-color: var(--cor-superficie-alta);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-acao-ver:hover {
+    background-color: rgba(45, 212, 191, 0.14);
+    border-color: rgba(45, 212, 191, 0.38);
+    color: var(--cor-acento);
+}
+
+.btn-acao-editar {
+    background-color: rgba(124, 108, 240, 0.15);
+    color: var(--cor-primaria-clara);
+    border: 1px solid rgba(162, 150, 250, 0.32);
+    border-radius: 8px;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-acao-editar:hover {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: #FFFFFF;
+}
+
+.btn-acao-excluir {
+    background-color: rgba(244, 114, 101, 0.12);
+    color: #FCA5A5;
+    border: 1px solid rgba(244, 114, 101, 0.28);
+    border-radius: 8px;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-acao-excluir:hover {
+    background-color: #DC3545;
+    border-color: #DC3545;
+    color: #FFFFFF;
+}
+
+/* Cartões neutros com borda sutil */
 .card {
-    border: 0;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(45, 52, 54, 0.08);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.navbar { box-shadow: 0 1px 4px rgba(45, 52, 54, 0.08); }
+.card:hover {
+    border-color: rgba(45, 212, 191, 0.28);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.card-login {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+/* Barra superior (telas públicas) */
+.navbar {
+    background-color: var(--cor-superficie) !important;
+    border-bottom: 1px solid var(--cor-borda);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.navbar .navbar-text {
+    color: var(--cor-texto-suave);
+}
+
+.navbar .btn-outline-secondary,
+.sidebar-subtracker .btn-outline-secondary {
+    color: var(--cor-texto);
+    border-color: var(--cor-borda);
+}
+
+.navbar .btn-outline-secondary:hover,
+.sidebar-subtracker .btn-outline-secondary:hover {
+    background-color: var(--cor-superficie-alta);
+    color: var(--cor-secundaria);
+    border-color: rgba(203, 213, 225, 0.32);
+}
+
+/* Menu lateral da área logada */
+.sidebar-subtracker {
+    width: 250px;
+    min-width: 250px;
+    background-color: var(--cor-superficie);
+    border-right: 1px solid var(--cor-borda);
+}
+
+.sidebar-secao {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+.sidebar-link {
+    color: var(--cor-texto);
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background-color: var(--cor-superficie-alta);
+    color: var(--cor-secundaria);
+}
+
+.sidebar-link.active {
+    background-color: rgba(124, 108, 240, 0.18);
+    color: var(--cor-primaria-clara);
+    border-left: 3px solid var(--cor-acento);
+    font-weight: 600;
+}
+
+.sidebar-conta {
+    border-top: 1px solid var(--cor-borda);
+}
+
+@media (max-width: 991.98px) {
+    .sidebar-subtracker {
+        width: 100%;
+        min-width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--cor-borda);
+    }
+}
+
+/* Rodapé (quando utilizado) */
+.footer-subtracker {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto-suave);
+    border-top: 1px solid var(--cor-borda);
+}
+
+/* Campos de formulário no tema escuro */
+.form-control,
+.form-select {
+    background-color: var(--cor-superficie-alta);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: var(--cor-texto-suave);
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: rgba(203, 213, 225, 0.30);
+}
 
 /* Campo em foco com a cor da marca */
-.form-control:focus {
-    border-color: var(--cor-primaria);
-    box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.2);
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--cor-superficie-alta);
+    color: var(--cor-texto);
+    border-color: var(--cor-acento);
+    box-shadow: 0 0 0 0.2rem rgba(45, 212, 191, 0.18);
 }
 
-/* Logotipo em texto: "Sub" grafite + "Tracker" roxo */
-.marca-sub { color: var(--cor-texto); }
-.marca-tracker { color: var(--cor-primaria); }
+/* Logotipo em texto: "Sub" claro + "Tracker" turquesa/índigo */
+.marca-sub { color: var(--cor-secundaria); }
+.marca-tracker { color: var(--cor-acento); }
 
 /* Erros de validação dos formulários do Django (lista <ul class="errorlist">) */
 .errorlist {
     list-style: none;
     padding: 0;
-    margin: 0.25rem 0 0 0;
-    color: #dc3545;
+    margin: 0.35rem 0 0 0;
+    color: #FCA5A5;
     font-size: 0.875rem;
 }
 
@@ -77,7 +301,7 @@ a:hover { color: var(--cor-primaria-escura); }
     color: var(--cor);
 }
 
-/* Dashboard: destaque lateral laranja nos itens que vencem em breve */
+/* Dashboard: destaque lateral âmbar nos itens que vencem em breve */
 .alerta-vencimento {
     border-left: 4px solid var(--cor-alerta);
 }
@@ -85,20 +309,72 @@ a:hover { color: var(--cor-primaria-escura); }
 /* Barra de gasto por categoria (elemento <progress>); a cor vem da variável --cor */
 .barra-categoria {
     width: 100%;
-    height: 0.6rem;
+    height: 0.65rem;
+    border-radius: 999px;
     accent-color: var(--cor);
 }
 
-/* Impressão do relatório: esconde o que não faz sentido no papel */
+/* Impressão do relatório: esconde o que não faz sentido no papel e melhora o contraste */
 @media print {
-    .navbar, footer, .nao-imprimir, .alert {
+    .navbar, .sidebar-subtracker, footer, .nao-imprimir, .alert {
         display: none !important;
     }
-    body {
-        background-color: #FFFFFF;
+
+    body,
+    main {
+        background-color: #FFFFFF !important;
+        color: #1E293B !important;
+        padding: 0 !important;
     }
+
+    h1, h2, h3, h4, h5, h6, strong {
+        color: #0F172A !important;
+    }
+
+    .texto-suave {
+        color: #475569 !important;
+    }
+
     .card {
-        box-shadow: none;
-        border: 1px solid #DDDDDD;
+        background-color: #FFFFFF !important;
+        color: #1E293B !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .card-header {
+        background-color: #F1F5F9 !important;
+        color: #0F172A !important;
+        border-bottom: 1px solid #CBD5E1 !important;
+    }
+
+    .table,
+    .table-dark {
+        --bs-table-bg: #FFFFFF !important;
+        --bs-table-color: #1E293B !important;
+        color: #1E293B !important;
+        border-color: #CBD5E1 !important;
+    }
+
+    .table thead {
+        display: table-header-group;
+    }
+
+    .table th {
+        color: #334155 !important;
+        background-color: #F8FAFC !important;
+        border-bottom: 1px solid #CBD5E1 !important;
+    }
+
+    .table td {
+        color: #1E293B !important;
+        border-bottom: 1px solid #E2E8F0 !important;
+    }
+
+    .table tfoot tr {
+        background-color: #F8FAFC !important;
+        color: #0F172A !important;
     }
 }

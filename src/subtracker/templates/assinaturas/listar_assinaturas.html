@@ -5,21 +5,22 @@
 {% block conteudo %}
 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
     <div>
+        <div class="subtitulo-destaque mb-1">Gerenciamento</div>
         <h1 class="h3 mb-1">Minhas assinaturas</h1>
-        <p class="text-muted small mb-0">Acompanhe valores, ciclos e datas de vencimento</p>
+        <p class="texto-suave small mb-0">Acompanhe valores, ciclos e datas de vencimento</p>
     </div>
-    <a href="{% url 'cadastrar_assinatura' %}" class="btn btn-primary fw-medium px-3">+ Nova assinatura</a>
+    <a href="{% url 'cadastrar_assinatura' %}" class="btn btn-primary fw-medium px-3 py-2">+ Nova assinatura</a>
 </div>
 
 <!-- Busca e filtros: formulário GET, os valores vão para a URL (?busca=...&categoria=...) -->
 <div class="card p-3 p-md-4 mb-4">
     <form method="get" class="row g-2 g-md-3 align-items-end">
         <div class="col-12 col-md-4">
-            <label for="filtro-busca" class="form-label small text-muted fw-medium mb-1">Serviço</label>
+            <label for="filtro-busca" class="form-label small texto-suave fw-medium mb-1">Serviço</label>
             <input type="text" id="filtro-busca" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca }}">
         </div>
         <div class="col-6 col-md-3">
-            <label for="filtro-categoria" class="form-label small text-muted fw-medium mb-1">Categoria</label>
+            <label for="filtro-categoria" class="form-label small texto-suave fw-medium mb-1">Categoria</label>
             <select id="filtro-categoria" name="categoria" class="form-select">
                 <option value="">Todas as categorias</option>
                 {% for c in categorias %}
@@ -28,7 +29,7 @@
             </select>
         </div>
         <div class="col-6 col-md-3">
-            <label for="filtro-status" class="form-label small text-muted fw-medium mb-1">Vencimento</label>
+            <label for="filtro-status" class="form-label small texto-suave fw-medium mb-1">Vencimento</label>
             <select id="filtro-status" name="status" class="form-select">
                 <option value="">Todos os vencimentos</option>
                 <option value="vencendo" {% if status == 'vencendo' %}selected{% endif %}>Vencem em 7 dias</option>
@@ -47,9 +48,9 @@
 <div class="card overflow-hidden">
     <!-- table-responsive: em telas pequenas a tabela ganha rolagem lateral -->
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
-                <tr class="small text-uppercase text-muted">
+        <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
+            <thead>
+                <tr class="small text-uppercase texto-suave border-bottom border-secondary border-opacity-25" style="background-color: var(--cor-superficie-alta);">
                     <th class="ps-4 py-3">Serviço</th>
                     <th class="py-3">Categoria</th>
                     <th class="py-3">Valor</th>
@@ -58,9 +59,9 @@
                     <th class="text-end pe-4 py-3">Ações</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="border-top-0">
                 {% for a in assinaturas %}
-                <tr>
+                <tr class="border-bottom border-secondary border-opacity-25">
                     <td class="ps-4 py-3">
                         <a href="{% url 'detalhar_assinatura' a.pk %}" class="fw-semibold text-decoration-none">{{ a.nome_servico }}</a>
                         {% if a.eh_free_trial %}<span class="badge text-bg-info ms-1">Free trial</span>{% endif %}
@@ -72,7 +73,7 @@
                         </span>
                     </td>
                     <td class="py-3 fw-medium">{{ a.moeda }} {{ a.valor }}</td>
-                    <td class="py-3 text-muted">{{ a.get_ciclo_cobranca_display }}</td>
+                    <td class="py-3 texto-suave">{{ a.get_ciclo_cobranca_display }}</td>
                     <td class="py-3">
                         <span>{{ a.data_vencimento|date:"d/m/Y" }}</span>
                         {% if a.esta_vencida %}
@@ -85,9 +86,9 @@
                     </td>
                     <td class="text-end text-nowrap pe-4 py-3">
                         <div class="d-inline-flex gap-1">
-                            <a href="{% url 'detalhar_assinatura' a.pk %}" class="btn btn-sm btn-outline-secondary">Ver</a>
-                            <a href="{% url 'alterar_assinatura' a.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
-                            <a href="{% url 'excluir_assinatura' a.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+                            <a href="{% url 'detalhar_assinatura' a.pk %}" class="btn btn-acao-ver text-decoration-none">Ver</a>
+                            <a href="{% url 'alterar_assinatura' a.pk %}" class="btn btn-acao-editar text-decoration-none">Editar</a>
+                            <a href="{% url 'excluir_assinatura' a.pk %}" class="btn btn-acao-excluir text-decoration-none">Excluir</a>
                         </div>
                     </td>
                 </tr>
@@ -96,16 +97,16 @@
         </table>
     </div>
 </div>
-<p class="text-muted small mt-3 mb-0">{{ assinaturas|length }} assinatura(s) encontrada(s).</p>
+<p class="texto-suave small mt-3 mb-0">{{ assinaturas|length }} assinatura(s) encontrada(s).</p>
 
 {% else %}
 <div class="card p-4 p-md-5 text-center">
     {% if filtrando %}
         <p class="fw-medium mb-1">Nenhuma assinatura encontrada</p>
-        <p class="text-muted small mb-0">Tente ajustar ou limpar os filtros informados.</p>
+        <p class="texto-suave small mb-0">Tente ajustar ou limpar os filtros informados.</p>
     {% else %}
         <p class="fw-medium mb-1">Você ainda não cadastrou nenhuma assinatura</p>
-        <p class="text-muted small mb-3">Comece adicionando seu primeiro serviço recorrente para acompanhar os vencimentos.</p>
+        <p class="texto-suave small mb-3">Comece adicionando seu primeiro serviço recorrente para acompanhar os vencimentos.</p>
         <div><a href="{% url 'cadastrar_assinatura' %}" class="btn btn-primary fw-medium">Cadastrar a primeira</a></div>
     {% endif %}
 </div>
