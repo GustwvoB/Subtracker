@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Gustavo Oliveira | Liderança & Backend/Integrações | Configuração do Django, modelos de dados (Models), integração com a AwesomeAPI (ExchangeRateService + Cache) e deploy no Render. |
 | Membro 2 | Frontend & UI/UX | Templates HTML5/Bootstrap 5, responsividade, componentes visuais das 5 telas e integração com as views do Django. |
-| Membro 3 | API REST & Regras de Negócio | Endpoints no Django REST Framework (DRF), autenticação por Token, validações do rateio (Opção A) e serializadores. |
+| Membro 3 | API REST & Regras de Negócio | Endpoints no Django REST Framework (DRF), autenticação JWT/Bearer, validações do rateio (Opção A) e serializadores. |
 | Membro 4 | Segurança, Testes & QA | Testes unitários/integração (pytest/unittest), relatórios de análise estática/dinâmica (SAST/DAST) e documentação final. |
 
 ## 2. Cronograma e Marcos (Milestones)
@@ -35,9 +35,15 @@
 5. **Integração Câmbio (AwesomeAPI):** serviço de consulta com fallback e `LocMemCache` (1 hora).
 6. **Módulo de Rateio de Custos:** funcionalidade de vinculação de pessoas e cálculo automatizado de frações de custo.
 7. **Dashboard Financeiro:** totais consolidados, conversão visual BRL e alertas de vencimento.
-8. **API REST própria:** serializadores, autenticação Token e documentação interativa.
+8. **API REST própria:** serializadores, autenticação JWT/Bearer e documentação interativa.
 9. **Testes & Qualidade:** testes de modelos, visões e endpoints de API.
 10. **Segurança & Deploy:** execução de relatórios SAST/DAST e implantação no Render.
+
+### 6. Ambiente publicado
+
+- **Aplicação web:** https://subtracker-lugf.onrender.com
+- **Admin Django:** https://subtracker-lugf.onrender.com/admin
+- **Documentação da API:** https://subtracker-lugf.onrender.com/api/v1/docs/swagger/
 
 ## 4. Estratégia de Execução e Comunicação
 
