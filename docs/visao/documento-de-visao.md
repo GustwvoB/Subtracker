@@ -75,6 +75,13 @@ Desenvolver uma aplicação web para centralizar, gerenciar e dar visibilidade a
 - **Acadêmicas/Institucionais:**
   - Repositório deve seguir o template oficial fornecido pelo professor, documentação deve ser versionada publicamente no GitHub, segredos e credenciais não podem ser versionados (devem ser fornecidos via variáveis de ambiente).
 
+## 8. Ambiente de Produção
+
+- **Aplicação web:** https://subtracker-lugf.onrender.com
+- **Painel administrativo Django:** https://subtracker-lugf.onrender.com/admin
+- **Documentação da API REST:** https://subtracker-lugf.onrender.com/api/v1/docs/swagger/
+- **Regra de segurança:** credenciais administrativas, chaves e tokens não devem ser armazenados neste repositório.
+
 ## 8. Premissas
 
 - **Disponibilidade da API Externa:** assume-se que a API pública de cotação de moedas (ex: AwesomeAPI) permanecerá gratuita, estável e acessível via HTTPS durante o ciclo de desenvolvimento e apresentação do projeto.
