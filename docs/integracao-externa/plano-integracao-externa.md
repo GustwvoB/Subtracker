@@ -63,7 +63,7 @@ Para assegurar a resiliência do sistema caso a AwesomeAPI esteja inacessível, 
    - **Nível 2 (cotação estática de emergência):** se não houver nenhum valor em cache (ex: aplicação recém-reiniciada), o sistema utiliza um valor pré-configurado de segurança nas variáveis de ambiente (`USD_DEFAULT=5.50` e `EUR_DEFAULT=6.00`).
 3. **Log de auditoria:** erros de comunicação são registados nos logs do servidor (`logger.error`) para monitorização da infraestrutura, sem interromper a navegação nem apresentar erros 500 ao utilizador final.
 
-## 6. Referências da Documentação Oficial
+## 6. Referências da Documentação Oficiall
 
 - Documentação técnica da API: https://docs.awesomeapi.com.br/api-de-moedas
 - Portal da API: https://awesomeapi.com.br
