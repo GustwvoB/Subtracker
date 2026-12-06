@@ -29,7 +29,7 @@
 - [10. Testes](#10-testes)
 - [11. Uso de inteligência artificial](#11-uso-de-inteligência-artificial)
 - [12. Contribuição e fluxo de trabalho](#12-contribuição-e-fluxo-de-trabalho)
-- [13. Histórico de versões](#13-histórico de versões)
+- [13. Histórico de versões](#13-histórico-de-versões)
 - [14. Limitações e próximos passos](#14-limitações-e-próximos-passos)
 - [15. Licença, referências e contato](#15-licença-referências-e-contato)
 
