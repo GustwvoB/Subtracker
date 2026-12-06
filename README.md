@@ -1,8 +1,16 @@
-# SubTracker
+<p align="center">
+  <img src="src/subtracker/static/images/logo.png" alt="Logotipo do SubTracker" width="120">
+</p>
 
-[![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-0.1.0-blue)]()
-[![Licença](https://img.shields.io/badge/licença-acadêmica-lightgrey)]()
+<h1 align="center">SubTracker</h1>
+
+<p align="center">
+  <img alt="Status" src="https://img.shields.io/badge/status-em_desenvolvimento-yellow">
+  <img alt="Versão" src="https://img.shields.io/badge/versão-0.2.0-blue">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.12%2B-3776AB">
+  <img alt="Django" src="https://img.shields.io/badge/django-6.1-092E20">
+  <img alt="Licença" src="https://img.shields.io/badge/licença-acadêmica-lightgrey">
+</p>
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
 **Curso:** Análise e Desenvolvimento de Sistemas<br>
