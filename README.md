@@ -185,7 +185,48 @@ Documentação completa: [A documentação interativa com Swagger/ReDoc será di
 ---
 
 ## 8. Como executar
-> a preencher na Fase 2
+
+### Pré-requisitos
+
+- [Python 3.12 ou superior](https://www.python.org/downloads/)
+- [Git](https://git-scm.com/)
+
+### Passo a passo (execução local)
+
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/GustwvoB/Subtracker.git
+cd Subtracker
+
+# 2. Criar e ativar o ambiente virtual
+python -m venv venv
+venv\Scripts\activate          # Windows (PowerShell ou CMD)
+# source venv/bin/activate     # Linux / macOS
+
+# 3. Instalar as dependências
+pip install -r requirements.txt
+
+# 4. Entrar na pasta do projeto Django
+cd src/subtracker
+
+# 5. Criar o banco de dados
+python manage.py migrate
+
+# 6. Criar um administrador
+python manage.py createsuperuser
+
+# 7. Iniciar o servidor
+python manage.py runserver
+```
+
+No Windows, se o comando `python` não for reconhecido, use `py` no lugar.
+
+### Primeiro uso
+
+1. Acesse `http://127.0.0.1:8000/admin/` com o administrador criado e **cadastre ao menos uma categoria** (por exemplo, Streaming, Estudos, Jogos). O banco novo começa sem categorias, e sem elas não é possível cadastrar assinaturas.
+2. Acesse `http://127.0.0.1:8000/register/` e crie sua conta de usuário.
+3. Entre em `http://127.0.0.1:8000/` e cadastre uma assinatura.
+4. Para testar a API, abra `http://127.0.0.1:8000/api/v1/docs/swagger/`, obtenha o token em `POST /api/v1/auth/token/` e use o botão **Authorize**.
 
 ---
 
