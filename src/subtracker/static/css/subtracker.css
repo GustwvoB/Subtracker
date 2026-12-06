@@ -1,18 +1,15 @@
-/* ============================================================
-   Identidade visual do SubTracker (Dark Mode Equilibrado)
-   Base neutra + Índigo (ações) + Turquesa & Âmbar (acentos)
-   ============================================================ */
+/* ------ GERAL ------ */
 
 :root {
     --cor-primaria: #7C6CF0;          /* Índigo: botões principais, foco e menu ativo */
     --cor-primaria-escura: #6655E0;   /* hover dos botões */
     --cor-primaria-clara: #A296FA;    /* links e realces */
     --cor-acento: #2DD4BF;            /* Turquesa: subtítulos e destaques financeiros */
-    --cor-secundaria: #F8FAFC;        /* títulos claros */
-    --cor-fundo: #191C24;             /* base grafite neutra e suave */
+    --cor-secundaria: #F8FAFC;        /* títulos */
+    --cor-fundo: #191C24;             /* base grafite */
     --cor-superficie: #222631;        /* cards, menu lateral e superfícies */
     --cor-superficie-alta: #2B303E;   /* inputs, hover e cabeçalhos internos */
-    --cor-borda: rgba(203, 213, 225, 0.14); /* borda neutra sutil */
+    --cor-borda: rgba(203, 213, 225, 0.14); /* borda */
     --cor-texto: #E6EAF0;             /* texto principal */
     --cor-texto-suave: #9CA6B8;       /* textos secundários / legendas */
     --cor-alerta: #F59E0B;            /* Âmbar: vencimento próximo */
@@ -26,7 +23,9 @@ body {
     line-height: 1.5;
 }
 
-/* Títulos e nome da marca usam Poppins */
+
+/* ------ TÍTULOS ------ */
+
 h1, h2, h3, h4, h5, h6, .navbar-brand {
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
@@ -47,7 +46,6 @@ a:hover {
     color: var(--cor-texto-suave);
 }
 
-/* Subtítulo em turquesa para criar contraste com o roxo/índigo */
 .subtitulo-destaque {
     font-size: 0.72rem;
     font-weight: 700;
@@ -55,6 +53,9 @@ a:hover {
     text-transform: uppercase;
     color: var(--cor-acento);
 }
+
+
+/* ------ BOTÕES ------ */
 
 .btn-primary {
     --bs-btn-bg: var(--cor-primaria);
@@ -85,7 +86,6 @@ a:hover {
     box-shadow: 0 10px 24px rgba(124, 108, 240, 0.36);
 }
 
-/* Botão secundário com acento turquesa para diferenciar da ação primária */
 .btn-relatorio-acao {
     background-color: var(--cor-superficie);
     color: var(--cor-acento);
@@ -153,7 +153,9 @@ a:hover {
     color: #FFFFFF;
 }
 
-/* Cartões neutros com borda sutil */
+
+/* ------ CARDS ------ */
+
 .card {
     background-color: var(--cor-superficie);
     color: var(--cor-texto);
@@ -175,7 +177,9 @@ a:hover {
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
 }
 
-/* Barra superior (telas públicas) */
+
+/* ------ BARRA SUPERIOR (telas públicas)------ */
+
 .navbar {
     background-color: var(--cor-superficie) !important;
     border-bottom: 1px solid var(--cor-borda);
@@ -199,7 +203,9 @@ a:hover {
     border-color: rgba(203, 213, 225, 0.32);
 }
 
-/* Menu lateral da área logada */
+
+/* ------ MENU LATERAL (área logada) ------ */
+
 .sidebar-subtracker {
     width: 250px;
     min-width: 250px;
@@ -248,14 +254,17 @@ a:hover {
     }
 }
 
-/* Rodapé (quando utilizado) */
+/* ------ RODAPÉ (tela de login e cadastro) ------ */
+
 .footer-subtracker {
     background-color: var(--cor-superficie);
     color: var(--cor-texto-suave);
     border-top: 1px solid var(--cor-borda);
 }
 
-/* Campos de formulário no tema escuro */
+
+/* ------ CAMPOS DE FORMULÁRIO ------ */
+
 .form-control,
 .form-select {
     background-color: var(--cor-superficie-alta);
@@ -274,7 +283,6 @@ a:hover {
     border-color: rgba(203, 213, 225, 0.30);
 }
 
-/* Campo em foco com a cor da marca */
 .form-control:focus,
 .form-select:focus {
     background-color: var(--cor-superficie-alta);
@@ -283,11 +291,15 @@ a:hover {
     box-shadow: 0 0 0 0.2rem rgba(45, 212, 191, 0.18);
 }
 
-/* Logotipo em texto: "Sub" claro + "Tracker" turquesa/índigo */
+
+/* ------ LOGOTIPO ------ */
+
 .marca-sub { color: var(--cor-secundaria); }
 .marca-tracker { color: var(--cor-acento); }
 
-/* Erros de validação dos formulários do Django (lista <ul class="errorlist">) */
+
+/* ------ ERROS DE VALIDAÇÃO DOS FORMULÁRISO DO DJANGO ------ */
+
 .errorlist {
     list-style: none;
     padding: 0;
@@ -296,17 +308,23 @@ a:hover {
     font-size: 0.875rem;
 }
 
-/* Bolinha colorida da categoria: a cor chega pela variável --cor (definida no HTML) */
+
+/* ------ BOLINHA COLORIDA DA CATEGORIA ------ */
+
 .cor-categoria {
     color: var(--cor);
 }
 
-/* Dashboard: destaque lateral âmbar nos itens que vencem em breve */
+
+/* ------ DASHBOARD (destaque lateral nos itens que vencem em breve) ------ */
+
 .alerta-vencimento {
     border-left: 4px solid var(--cor-alerta);
 }
 
-/* Barra de gasto por categoria (elemento <progress>); a cor vem da variável --cor */
+
+/* ------ BARRA DE GASTO POR CATEGORIA ------ */
+
 .barra-categoria {
     width: 100%;
     height: 0.65rem;
@@ -314,7 +332,9 @@ a:hover {
     accent-color: var(--cor);
 }
 
-/* Impressão do relatório: esconde o que não faz sentido no papel e melhora o contraste */
+
+/* ------ IMPRESSÃO DO RELATÓRIO ------ */
+
 @media print {
     .navbar, .sidebar-subtracker, footer, .nao-imprimir, .alert {
         display: none !important;

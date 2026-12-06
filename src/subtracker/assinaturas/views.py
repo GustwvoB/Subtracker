@@ -19,27 +19,24 @@ from .forms import AssinaturaForm, VinculoForm
 # UC01 - Cadastrar-se
 # ------------------------------------------------------------------
 def register_view(request):
-    # Quem já está logado não precisa ver a tela de cadastro
+    # Quem já está logado não precisa ver a tela de cadastro (vai direto para a tela de dashboard)
     if request.user.is_authenticated:
         return redirect('dashboard')
 
     if request.method == 'POST':
-        # .get('campo', '') devolve '' se o campo não vier no POST.
-        # (request.POST['campo'] daria erro 500 se alguém enviasse o formulário incompleto)
-        # .strip() tira espaços das pontas; .lower() deixa o e-mail em minúsculas.
         nome = request.POST.get('nome', '').strip()
         email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
         confirm_password = request.POST.get('confirm_password', '')
 
-        # validate_email (do próprio Django) levanta ValidationError se o e-mail for inválido
+        # validate_email levanta ValidationError se o e-mail for inválido
         email_valido = True
         try:
             validate_email(email)
         except ValidationError:
             email_valido = False
 
-        # Validações no servidor, na ordem. A primeira que falhar mostra a mensagem.
+        # Validações no servidor em ordem
         if not nome or not email or not password:
             messages.error(request, 'Preencha todos os campos.')
         elif len(nome) > 150 or len(email) > 150:
@@ -51,16 +48,13 @@ def register_view(request):
         elif password != confirm_password:
             messages.error(request, 'A senha e a confirmação não conferem.')
         elif User.objects.filter(username=email).exists():
-            # Usamos o e-mail como "username", então basta procurar por ele
             messages.error(request, 'Este e-mail já está cadastrado.')
         else:
-            # create_user grava a senha criptografada (hash), nunca em texto puro
             User.objects.create_user(username=email, email=email,
                                      password=password, first_name=nome)
             messages.success(request, 'Cadastro realizado com sucesso! Faça login para continuar.')
             return redirect('login')
 
-        # Se chegou aqui, houve erro: mostra o formulário de novo com o que foi digitado
         return render(request, 'register.html', {'nome': nome, 'email': email})
 
     return render(request, 'register.html')
@@ -77,13 +71,12 @@ def login_view(request):
         email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
 
-        # authenticate confere e-mail (que é o username) e senha
+        # authenticate confere e-mail e senha
         user = authenticate(request, username=email, password=password)
         if user is not None:
-            login(request, user)  # cria a sessão
+            login(request, user)
             return redirect('dashboard')
 
-        # Mensagem genérica: não revela se o e-mail existe ou se a senha é que errou
         messages.error(request, 'E-mail ou senha inválidos.')
         return render(request, 'login.html', {'email': email})
 
@@ -94,7 +87,7 @@ def login_view(request):
 # UC03 - Fazer Logout
 # ------------------------------------------------------------------
 def logout_view(request):
-    logout(request)  # destrói a sessão
+    logout(request)
     return redirect('login')
 
 
@@ -107,12 +100,9 @@ def dashboard(request):
     contexto = montar_resumo(request.user)
     return render(request, 'assinaturas/dashboard.html', contexto)
 
-
 # Função auxiliar usada pelas views que recebem o número (id) de uma assinatura na URL.
-# Devolve a assinatura SE ela existir e for do usuário logado; senão, erro 404.
+# Devolve a assinatura se ela existir e for do usuário logado; senão, erro 404.
 def buscar_assinatura_do_usuario(request, id):
-    # Um número gigante na URL estouraria o banco de dados (erro 500).
-    # 2147483647 é o maior número inteiro aceito pelo banco: acima disso, "não existe".
     if id > 2147483647:
         raise Http404
     return get_object_or_404(Assinatura, pk=id, usuario=request.user)
@@ -123,10 +113,8 @@ def buscar_assinatura_do_usuario(request, id):
 # ------------------------------------------------------------------
 @login_required(login_url='login')
 def listar_assinaturas(request):
-    # SEMPRE filtramos pelo usuário logado: ninguém vê assinatura de outra pessoa
     assinaturas = Assinatura.objects.filter(usuario=request.user)
 
-    # Parâmetros da busca vêm pela URL (GET): ?busca=net&categoria=1&status=vencendo
     busca = request.GET.get('busca', '').strip()
     categoria_id = request.GET.get('categoria', '')
     status = request.GET.get('status', '')
@@ -135,8 +123,7 @@ def listar_assinaturas(request):
     if busca:
         assinaturas = assinaturas.filter(nome_servico__icontains=busca)
 
-    # 2) Filtro por categoria (isdigit evita erro se alguém digitar texto na URL;
-    #    limitar a 9 dígitos evita um número gigante que estouraria o banco)
+    # 2) Filtro por categoria
     if categoria_id.isdigit() and len(categoria_id) <= 9:
         categoria_id = int(categoria_id)
         assinaturas = assinaturas.filter(categoria=categoria_id)
@@ -157,7 +144,7 @@ def listar_assinaturas(request):
 
     contexto = {
         'assinaturas': assinaturas,
-        'categorias': Categoria.objects.all(),   # para montar o <select> de categorias
+        'categorias': Categoria.objects.all(),
         'busca': busca,
         'categoria_id': categoria_id,
         'status': status,
@@ -178,7 +165,7 @@ def detalhar_assinatura(request, id):
         cotacao, contingencia = ExchangeRateService().obter_cotacao(assinatura.moeda)
         contexto['cotacao'] = cotacao
         contexto['valor_brl'] = assinatura.calcular_valor_em_brl(cotacao)
-        contexto['contingencia'] = contingencia   # True = valor de referência, não o atual
+        contexto['contingencia'] = contingencia
 
     return render(request, 'assinaturas/detalhar_assinatura.html', contexto)
 
@@ -189,7 +176,6 @@ def detalhar_assinatura(request, id):
 @login_required(login_url='login')
 def cadastrar_assinatura(request):
     if request.method == 'POST':
-        # A assinatura já nasce com o dono (usuário logado) via instance=
         form = AssinaturaForm(request.POST, instance=Assinatura(usuario=request.user))
         if form.is_valid():
             form.save()
@@ -215,7 +201,7 @@ def alterar_assinatura(request, id):
             return redirect('listar_assinaturas')
         messages.error(request, 'Erro ao alterar a assinatura. Verifique os dados informados.')
     else:
-        form = AssinaturaForm(instance=assinatura)   # formulário já preenchido
+        form = AssinaturaForm(instance=assinatura)
     return render(request, 'assinaturas/form_assinatura.html',
                   {'form': form, 'editar': True, 'assinatura': assinatura})
 
@@ -232,6 +218,7 @@ def excluir_assinatura(request, id):
         return redirect('listar_assinaturas')
     return render(request, 'assinaturas/excluir_assinatura.html', {'assinatura': assinatura})
 
+
 # ------------------------------------------------------------------
 # UC09 - Vincular Pessoa a uma Assinatura (Divisão de Custo)
 # ------------------------------------------------------------------
@@ -243,11 +230,11 @@ def dividir_assinatura(request, id):
         form = VinculoForm(request.POST)
         if form.is_valid():
             nome = form.cleaned_data['nome']
-            email = form.cleaned_data['email']   # vem '' quando não é informado
+            email = form.cleaned_data['email']
 
             # Reaproveita um contato que ESTE usuário já tenha, para não duplicar pessoas:
-            # - se informou e-mail, procura pelo e-mail;
-            # - se não informou, procura pelo nome (iexact = igual, sem diferenciar maiúsculas).
+            # - se informou e-mail, procura pelo e-mail
+            # - se não informou, procura pelo nome
             if email:
                 pessoa = PessoaVinculada.objects.filter(usuario_dono=request.user, email__iexact=email).first()
             else:
@@ -263,7 +250,7 @@ def dividir_assinatura(request, id):
             else:
                 DivisaoAssinatura.objects.create(assinatura=assinatura, pessoa=pessoa,
                                                  tipo_divisao='IGUALITARIA')
-                assinatura.recalcular_divisoes()   # a cota de todos muda quando entra mais alguém
+                assinatura.recalcular_divisoes()
                 messages.success(request, 'Pessoa vinculada com sucesso.')
                 return redirect('dividir_assinatura', id=assinatura.pk)
         else:
@@ -275,13 +262,12 @@ def dividir_assinatura(request, id):
                   {'assinatura': assinatura, 'form': form})
 
 
-# Remove uma pessoa da divisão (só aceita POST, que vem com o token CSRF)
+# Remove uma pessoa da divisão
 @login_required(login_url='login')
 def remover_vinculo(request, id, id_divisao):
     assinatura = buscar_assinatura_do_usuario(request, id)
-    if id_divisao > 2147483647:   # mesma proteção contra número gigante na URL
+    if id_divisao > 2147483647:
         raise Http404
-    # a divisão precisa pertencer a ESTA assinatura (que já é do usuário logado)
     divisao = get_object_or_404(DivisaoAssinatura, pk=id_divisao, assinatura=assinatura)
 
     if request.method == 'POST':
@@ -303,7 +289,7 @@ def relatorio(request):
 
     assinaturas = Assinatura.objects.filter(usuario=request.user)
 
-    # Filtro opcional por categoria (mesmos cuidados da listagem)
+    # Filtro opcional por categoria
     categoria_id = request.GET.get('categoria', '')
     if categoria_id.isdigit() and len(categoria_id) <= 9:
         categoria_id = int(categoria_id)

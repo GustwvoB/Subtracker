@@ -17,7 +17,6 @@
 </div>
 
 {% if quantidade == 0 %}
-<!-- Usuário novo, sem nenhuma assinatura -->
 <div class="card p-4 p-md-5 text-center">
     <p class="texto-suave mb-3">Você ainda não cadastrou nenhuma assinatura.</p>
     <div><a href="{% url 'cadastrar_assinatura' %}" class="btn btn-primary px-4 py-2">Cadastrar a primeira</a></div>
@@ -128,7 +127,6 @@
                     </span>
                     <span class="small texto-suave">R$ {{ item.total|floatformat:"2g" }} ({{ item.percentual|floatformat:0 }}%)</span>
                 </div>
-                <!-- <progress> é uma barra pronta do HTML5: value é a porcentagem (0 a 100) -->
                 <progress class="barra-categoria" style="--cor: {{ item.cor }}" value="{{ item.barra }}" max="100"></progress>
             </div>
             {% endfor %}

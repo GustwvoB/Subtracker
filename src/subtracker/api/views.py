@@ -26,20 +26,15 @@ from .serializers import (
     ),
 )
 class AssinaturaViewSet(viewsets.ModelViewSet):
-    # Só os métodos previstos no contrato (PATCH não é oferecido)
     http_method_names = ['get', 'post', 'put', 'delete', 'head', 'options']
-    # O id na URL precisa ter no máximo 9 dígitos (números gigantes viram 404)
     lookup_value_regex = r'\d{1,9}'
 
     def get_queryset(self):
-        # (o Swagger monta o esquema sem usuário logado; devolvemos vazio nesse caso)
         if getattr(self, 'swagger_fake_view', False):
             return Assinatura.objects.none()
 
-        # SEMPRE só as assinaturas do usuário logado: as de outros dão 404
         assinaturas = Assinatura.objects.filter(usuario=self.request.user)
 
-        # Os filtros valem só para a listagem
         if self.action == 'list':
             categoria = self.request.query_params.get('categoria', '')
             moeda = self.request.query_params.get('moeda', '')
@@ -52,17 +47,14 @@ class AssinaturaViewSet(viewsets.ModelViewSet):
                 assinaturas = assinaturas.filter(nome_servico__icontains=search)
         return assinaturas
 
-    # Qual serializer usar: leitura (expandido) ou escrita (só ids)
     def get_serializer_class(self):
         if self.action in ('list', 'retrieve'):
             return AssinaturaLeituraSerializer
         return AssinaturaEscritaSerializer
 
-    # Ao criar, o dono é o usuário do token (não vem no corpo da requisição)
     def perform_create(self, serializer):
         serializer.save(usuario=self.request.user)
 
-    # POST /assinaturas/{id}/divisoes/  -> vincula uma pessoa (UC09)
     @extend_schema(
         summary='Vincula uma pessoa à assinatura',
         description='A cota-parte (percentual_cota) é calculada automaticamente pelo servidor, '
@@ -77,7 +69,6 @@ class AssinaturaViewSet(viewsets.ModelViewSet):
         entrada = DivisaoEntradaSerializer(data=request.data)
         entrada.is_valid(raise_exception=True)   # se inválido, responde 400 sozinho
 
-        # A pessoa precisa estar entre as pessoas vinculadas DESTE usuário
         pessoa = PessoaVinculada.objects.filter(
             usuario_dono=request.user, pk=entrada.validated_data['id_pessoa']).first()
         if pessoa is None:
@@ -95,7 +86,6 @@ class AssinaturaViewSet(viewsets.ModelViewSet):
         divisao.refresh_from_db()          # recarrega para trazer a cota já calculada
         return Response(DivisaoSerializer(divisao).data, status=status.HTTP_201_CREATED)
 
-    # DELETE /assinaturas/{id}/divisoes/{id_divisao}/  -> remove o vínculo
     @extend_schema(
         summary='Remove uma pessoa da divisão',
         parameters=[OpenApiParameter('id_divisao', int, OpenApiParameter.PATH)],
@@ -106,12 +96,12 @@ class AssinaturaViewSet(viewsets.ModelViewSet):
         assinatura = self.get_object()
         divisao = get_object_or_404(DivisaoAssinatura, pk=id_divisao, assinatura=assinatura)
         divisao.delete()
-        assinatura.recalcular_divisoes()   # quem ficou passa a pagar mais
+        assinatura.recalcular_divisoes()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 # ------------------------------------------------------------------
-# Categorias (somente leitura: quem cadastra é a equipe, pelo Django Admin)
+# Categorias
 # ------------------------------------------------------------------
 class CategoriaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Categoria.objects.all()
@@ -137,12 +127,11 @@ class PessoaVinculadaViewSet(viewsets.ModelViewSet):
 
 
 # ------------------------------------------------------------------
-# Resumo do dashboard (UC08)
+# Resumo do dashboard
 # ------------------------------------------------------------------
 @extend_schema(summary='Resumo financeiro do usuário', responses=ResumoSerializer)
-@api_view(['GET'])   # exige login: a permissão padrão (IsAuthenticated) vem do settings.py
+@api_view(['GET'])
 def dashboard_resumo(request):
-    # Os mesmos cálculos da tela de Dashboard (assinaturas/resumo.py)
     resumo = montar_resumo(request.user)
 
     proximos = []

@@ -7,27 +7,21 @@ from .services import ExchangeRateService
 # Cálculos financeiros usados pelo Dashboard (UC08) e pelo Relatório (UC11).
 # Tudo é convertido para reais (BRL) usando o ExchangeRateService.
 
-
 def arredondar(valor):
-    # 2 casas decimais, arredondando 0,005 para cima (como o filtro floatformat do template)
     return valor.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-
 
 # Só consulta o câmbio se existir alguma assinatura em moeda estrangeira
 def obter_cotacoes_para(assinaturas):
     for a in assinaturas:
         if a.moeda != 'BRL':
-            return ExchangeRateService().obter_cotacoes()   # (cotações, contingência)
+            return ExchangeRateService().obter_cotacoes()
     return {}, False
-
 
 def cotacao_da(assinatura, cotacoes):
     if assinatura.moeda == 'BRL':
         return Decimal('1')
     return cotacoes[assinatura.moeda]
 
-
-# Para cada assinatura, calcula (em reais) o valor total e a parte do dono no período
 def calcular_linhas(assinaturas, cotacoes, periodo):
     linhas = []
     for a in assinaturas:
@@ -40,18 +34,15 @@ def calcular_linhas(assinaturas, cotacoes, periodo):
         linhas.append({'assinatura': a, 'total': total, 'sua_parte': sua_parte})
     return linhas
 
-
 def somar(linhas, campo):
     soma = Decimal('0')
     for linha in linhas:
         soma += linha[campo]
     return soma
 
-
 # Funções usadas para ordenar listas
 def total_da_categoria(item):
     return item['total']
-
 
 def nome_do_grupo(grupo):
     return grupo['nome']

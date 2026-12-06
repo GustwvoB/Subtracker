@@ -23,7 +23,6 @@
             <form method="post">
                 {% csrf_token %}
 
-                <!-- Erros que envolvem mais de um campo (ex.: free trial sem data) -->
                 {% if form.non_field_errors %}
                 <div class="alert alert-danger border-0 mb-4">{{ form.non_field_errors }}</div>
                 {% endif %}

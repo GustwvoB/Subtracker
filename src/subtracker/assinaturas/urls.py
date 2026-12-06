@@ -1,14 +1,14 @@
 from django.urls import path
 from . import views
 
-# 'name' é o apelido da rota, usado em {% url 'login' %} e redirect('login')
+# apelidos das rotas usados em {% url 'login' %} e redirect('login')
 urlpatterns = [
     path('', views.dashboard, name='dashboard'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('register/', views.register_view, name='register'),
 
-    # CRUD de assinaturas  (<int:id> captura o número da assinatura na URL)
+    # CRUD de assinaturas
     path('assinaturas/', views.listar_assinaturas, name='listar_assinaturas'),
     path('assinaturas/nova/', views.cadastrar_assinatura, name='cadastrar_assinatura'),
     path('assinaturas/<int:id>/', views.detalhar_assinatura, name='detalhar_assinatura'),

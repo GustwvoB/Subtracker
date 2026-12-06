@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SubTracker</title>
 
-    <!-- Bootstrap CSS via CDN (igual ao exemplo da aula) -->
+    <!-- Bootstrap CSS via CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Fontes da identidade visual: Poppins (títulos) e Inter (texto) -->
@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- CSS do projeto: carregado DEPOIS do Bootstrap para poder sobrescrever -->
+    <!-- CSS do projeto -->
     <link href="{% static 'css/subtracker.css' %}" rel="stylesheet">
 
     <!-- Ícone da aba do navegador -->
@@ -39,7 +39,7 @@
             {% include 'menu.html' %}
         {% endif %}
 
-        <!-- Conteúdo de cada página entra aqui -->
+        <!-- Conteúdo de cada página -->
         <main class="{% if request.user.is_authenticated %}flex-grow-1 p-3 p-md-4 p-lg-5{% else %}flex-grow-1{% endif %}">
             <div class="{% if request.user.is_authenticated %}container-fluid px-0{% endif %}">
                 {% include 'messages.html' %}
@@ -55,7 +55,7 @@
     </footer>
     {% endif %}
 
-    <!-- Bootstrap JS (necessário para o menu hambúrguer e o fechar dos alertas) -->
+    <!-- Bootstrap JS (para o menu hambúrguer e o fechar dos alertas) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Fecha automaticamente as mensagens após 4 segundos -->

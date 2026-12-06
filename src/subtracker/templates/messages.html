@@ -1,7 +1,6 @@
 {% if messages %}
 <div class="mb-3 nao-imprimir">
     {% for message in messages %}
-    <!-- O Django chama o tipo de "error", mas o Bootstrap chama de "danger" -->
     <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show alerta-auto-fechar border-0 shadow-sm d-flex align-items-center justify-content-between mb-2" role="alert">
         <div class="pe-2">{{ message }}</div>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>

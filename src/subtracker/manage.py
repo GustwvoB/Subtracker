@@ -1,11 +1,9 @@
-#!/usr/bin/env python
-"""Django's command-line utility for administrative tasks."""
+"""Utilitário de linha de comando do Django para tarefas administrativas"""
 import os
 import sys
 
-
 def main():
-    """Run administrative tasks."""
+    """Executa tarefas administrativas"""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'subtracker.settings')
     try:
         from django.core.management import execute_from_command_line

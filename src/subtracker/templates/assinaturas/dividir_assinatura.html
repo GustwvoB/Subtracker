@@ -31,7 +31,6 @@
                         </tr>
                     </thead>
                     <tbody class="border-top-0">
-                        <!-- O dono da assinatura sempre participa -->
                         <tr class="border-bottom border-secondary border-opacity-25">
                             <td class="ps-4 py-3 fw-medium">Você ({{ request.user.first_name }})</td>
                             <td class="py-3">{{ assinatura.percentual_do_dono }}%</td>
@@ -48,7 +47,6 @@
                             <td class="py-3">{{ d.percentual_cota }}%</td>
                             <td class="py-3 fw-medium">{{ assinatura.moeda }} {{ d.valor_da_cota }}</td>
                             <td class="text-end pe-4 py-3">
-                                <!-- Remover é um formulário POST (com token CSRF), não um link -->
                                 <form method="post" action="{% url 'remover_vinculo' assinatura.pk d.pk %}" class="d-inline">
                                     {% csrf_token %}
                                     <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>

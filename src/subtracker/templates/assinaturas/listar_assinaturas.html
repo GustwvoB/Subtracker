@@ -12,7 +12,7 @@
     <a href="{% url 'cadastrar_assinatura' %}" class="btn btn-primary fw-medium px-3 py-2">+ Nova assinatura</a>
 </div>
 
-<!-- Busca e filtros: formulário GET, os valores vão para a URL (?busca=...&categoria=...) -->
+<!-- Busca e filtros -->
 <div class="card p-3 p-md-4 mb-4">
     <form method="get" class="row g-2 g-md-3 align-items-end">
         <div class="col-12 col-md-4">
@@ -46,7 +46,6 @@
 
 {% if assinaturas %}
 <div class="card overflow-hidden">
-    <!-- table-responsive: em telas pequenas a tabela ganha rolagem lateral -->
     <div class="table-responsive">
         <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
             <thead>
