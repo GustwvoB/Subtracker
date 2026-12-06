@@ -6,7 +6,7 @@
 - **Proposta Visual:** Dashboard Clean & Tech SaaS. A interface prioriza o minimalismo funcional com fundo claro (para legibilidade no dia a dia), cartões de resumo com cantos arredondados, contrastes marcantes nos call-to-actions (CTAs) e gráficos limpos para visualização rápida de custos e vencimentos.
 - **Ferramenta de Prototipagem:** Figma.
 
-## 2. Paleta de Cores
+## 2. Paleta de Coress
 
 A paleta combina o Roxo (tecnologia, gestão moderna de SaaS/assinaturas) com o Azul (confiança e estabilidade financeira), acompanhados de tons neutros que ajudam a manter um visual equilibrado e agradável.
 
