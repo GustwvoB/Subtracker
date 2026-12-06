@@ -1,23 +1,17 @@
-<p align="center">
-  <img src="src/subtracker/static/images/logo.png" alt="Logotipo do SubTracker" width="120">
-</p>
+# SubTracker
 
-<h1 align="center">SubTracker</h1>
-
-<p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-em_desenvolvimento-yellow">
-  <img alt="Versão" src="https://img.shields.io/badge/versão-0.2.0-blue">
-  <img alt="Python" src="https://img.shields.io/badge/python-3.12%2B-3776AB">
-  <img alt="Django" src="https://img.shields.io/badge/django-6.1-092E20">
-  <img alt="Licença" src="https://img.shields.io/badge/licença-acadêmica-lightgrey">
-</p>
+[![Status](https://img.shields.io/badge/status-em_produ%C3%A7%C3%A3o-brightgreen)]()
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-blue)]()
+[![Python](https://img.shields.io/badge/python-3.12%2B-3776AB)]()
+[![Django](https://img.shields.io/badge/django-6.1-092E20)]()
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-acad%C3%AAmica-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
 **Curso:** Análise e Desenvolvimento de Sistemas<br>
 **Disciplina:** Desenvolvimento Web<br>
 **Turma / Semestre:** 4º Semestre, turma A<br>
 **Professor(a):** Felippe Pires Ferreira<br>
-**Status do projeto:** Em desenvolvimento (Fase 1 – Documentação e arquitetura)
+**Status do projeto:** Publicado e em estabilização / documentação (`https://subtracker-lugf.onrender.com`)
 
 ---
 
@@ -35,7 +29,7 @@
 - [10. Testes](#10-testes)
 - [11. Uso de inteligência artificial](#11-uso-de-inteligência-artificial)
 - [12. Contribuição e fluxo de trabalho](#12-contribuição-e-fluxo-de-trabalho)
-- [13. Histórico de versões](#13-histórico-de-versões)
+- [13. Histórico de versões](#13-histórico de versões)
 - [14. Limitações e próximos passos](#14-limitações-e-próximos-passos)
 - [15. Licença, referências e contato](#15-licença-referências-e-contato)
 
@@ -49,7 +43,7 @@ Para se destacar de aplicativos tradicionais do mercado (como Bobby ou Subscript
 
 A divisão de custos permite cadastrar e gerenciar o valor de serviços compartilhados com familiares, amigos ou colegas de trabalho, como planos familiares de streaming, licenças em equipe ou até contas da casa. O usuário consegue enxergar com clareza o valor total do serviço e a fatia exata que cabe a cada participante, o que evita desentendimentos e facilita na hora de cobrar a parte de cada um.
 
-Além disso, o sistema resolve a complicação das assinaturas internacionais com a conversão cambial dinâmica. Ao buscar cotações atualizadas em tempo real por meio de uma integração com a AwesomeAPI, o SubTracker converte automaticamente pagamentos em moedas estrangeiras (como dólar e euro) para a moeda principal do usuário (BRL). Com essa informação ajustada direto no Dashboard, o usuário se protege das oscilações do câmbio e consegue planejar com precisão o peso real dessas assinaturas no seu orçamento 
+Além disso, o sistema resolve a complicação das assinaturas internacionais com a conversão cambial dinâmica. Ao buscar cotações atualizadas por meio da integração com a AwesomeAPI (com consulta reserva na Frankfurter API, cache em banco de dados e cotação de contingência em caso de indisponibilidade ou limite de requisições), o SubTracker converte valores em moedas estrangeiras (como dólar e euro) para a moeda principal do usuário (BRL), com rateio mensal e divisão de custos exibidos no Dashboard e nos relatórios.
 
 ### Objetivos
 
@@ -57,8 +51,8 @@ Além disso, o sistema resolve a complicação das assinaturas internacionais co
 - **Objetivos específicos:**
   - Permitir o cadastro, edição, consulta e cancelamento de assinaturas informando valor, ciclo de cobrança (mensal/anual), categoria e data de vencimento.
   - Oferecer a funcionalidade de divisão proporcional do custo de assinaturas compartilhadas entre múltiplos participantes/pessoas vinculadas.
-  - Converter dinamicamente valores de assinaturas em moeda estrangeira (USD e EUR) para Reais (BRL) através da integração em tempo real com a AwesomeAPI.
-  - Apresentar um *Dashboard* financeiro consolidado com métricas de gastos totais, distribuição por categoria e alertas visuais de próximos vencimentos.
+  - Converter valores de assinaturas em moeda estrangeira (USD e EUR) para Reais (BRL) por meio de APIs de câmbio, cache persistente no banco de dados e mecanismo de contingência.
+  - Apresentar um *Dashboard* e relatórios financeiros consolidados com métricas de gastos totais, impacto mensal, divisão por participante, distribuição por categoria e alertas visuais de próximos vencimentos.
   - Garantir a persistência e segurança dos dados dos usuários através de autenticação e controle de acesso individualizados.
 
 ### Público-alvo
@@ -84,41 +78,71 @@ Além disso, o sistema resolve a complicação das assinaturas internacionais co
 
 ### Requisitos não funcionais
 
-- **Desempenho:** O tempo de resposta das requisições da API REST não deve exceder 2 segundos em condições normais de uso, utilizando cache local de 1 hora para dados de câmbio externo.
-- **Segurança:** Comunicação via HTTPS em produção, senhas criptografadas no banco de dados (`PBKDF2/Django`) e armazenamento seguro de credenciais e chaves via variáveis de ambiente.
-- **Usabilidade:** Interface *web* responsiva, amigável e acessível, otimizada para navegação intuitiva em dispositivos móveis e *desktops*.
-- **Disponibilidade:** Aplicação publicada no Render e acessível publicamente com taxa de disponibilidade (uptime) superior a 99% durante o período de avaliação.
+| Funcionalidade | Descrição | Status |
+| --- | --- | --- |
+| Autenticação de Usuários | Cadastro, login, controle de sessão e gerenciamento de perfil individual. | Implementada |
+| Cadastro de Assinaturas | CRUD completo de assinaturas (nome, valor, moeda, categoria, ciclo de cobrança e data de vencimento). | Implementada |
+| Divisão de Custos | Vinculação de pessoas/participantes por assinatura e cálculo do rateio do valor para cada um. | Implementada |
+| Conversão de Moeda | Consulta de câmbio (AwesomeAPI com fallback para Frankfurter API), cache via `DatabaseCache` no banco de dados e cotação de contingência (`5,50` USD / `6,00` EUR). | Implementada |
+| Busca e Filtros | Pesquisa dinâmica e filtragem de assinaturas por nome, categoria e status. | Implementada |
+| Dashboard & Relatórios | Visão geral financeira com totalizadores mensais, conversão para BRL, rateio por participante e distribuição por categoria. | Implementada |
+| API REST própria | Endpoints com Django REST Framework e autenticação JWT para consulta e gestão de assinaturas e rateios. | Implementada |
+
+### Requisitos não funcionais
+
+- **Desempenho:** Utilização de `DatabaseCache` no banco de dados para reaproveitar cotações externas e evitar chamadas repetidas excessivas às APIs de câmbio.
+- **Segurança:** Comunicação via HTTPS em produção no Render, `DEBUG=False`, `ALLOWED_HOSTS` configurado, senhas criptografadas no banco de dados (`PBKDF2/Django`) e segredos gerenciados via variáveis de ambiente.
+- **Arquivos estáticos:** Servidos em produção com `WhiteNoise` e `collectstatic`.
+- **Usabilidade:** Interface *web* responsiva com tema escuro e navegação intuitiva em *desktop* e dispositivos móveis.
+- **Disponibilidade:** Aplicação publicada no Render em `https://subtracker-lugf.onrender.com` com banco PostgreSQL persistente.
 
 ---
 
 ## 3. Demonstração
-> a preencher na Fase 2
+
+- **URL em produção (Render):** <https://subtracker-lugf.onrender.com>
+- **Painel administrativo Django:** <https://subtracker-lugf.onrender.com/admin/> (gerenciamento de categorias, usuários, assinaturas e divisões)
+- **API REST — Documentação interativa (Swagger):** <https://subtracker-lugf.onrender.com/api/v1/docs/swagger/>
+- **API REST — Exemplo de endpoint (Criar assinatura):** <https://subtracker-lugf.onrender.com/api/v1/docs/swagger/#/assinaturas/assinaturas_create>
 
 ---
 
 ## 4. Tecnologias utilizadas
 
-| Camada | Tecnologia | Versão |
+| Camada | Tecnologia | Versão / Observação |
 | --- | --- | --- |
 | Linguagem | Python | 3.11+ |
 | Backend | Django | 5.0+ |
-| API REST | Django REST Framework | 3.14+ |
-| Banco de dados | PostgreSQL (Produção) / SQLite (Desenvolvimento) | 16+ |
+| API REST | Django REST Framework + JWT | Autenticação por token JWT |
+| Banco de dados | PostgreSQL (Produção via `dj-database-url`) / SQLite (Desenvolvimento) | 16+ |
+| Cache | Django `DatabaseCache` | Tabela de cache persistida no banco |
+| Arquivos estáticos | WhiteNoise | Servidos em produção após `collectstatic` |
 | Frontend | Templates Django + HTML5, CSS3, JavaScript (Bootstrap 5) | - |
-| Testes | Pytest / Django Test Framework | 8.0+ |
-| Infraestrutura | Render (Hospedagem) + GitHub Actions (CI/CD) | - |
+| Infraestrutura | Render (Web Service + PostgreSQL) + GitHub | Hospedagem em nuvem |
 
 ---
 
 ## 5. Arquitetura
 
-O SubTracker utiliza uma arquitetura centralizada organizada em camadas claras. Essa estrutura garante a separação de responsabilidades, facilita a manutenção do código e segue as boas práticas do padrão REST.*
+O SubTracker utiliza uma arquitetura web centralizada em Django organizada por responsabilidade (`assinaturas`, `api`, configuração do projeto e templates/estáticos), com persistência em banco relacional e resiliência na consulta externa de câmbio.
 
 ```text
-[Usuário] ──> [Frontend: Django Templates + JS] ──> [Backend: Django REST Framework] ──> [Banco de Dados: PostgreSQL]
-                                                                  │
-                                                                  ├──> [Cache: LocMemCache (Django)]
-                                                                  └──> [API Externa: AwesomeAPI (Moedas)]
+[Usuário / Navegador]
+        │
+        ▼
+[Frontend: Django Templates + CSS/JS]
+        │
+        ▼
+[Backend: Django Views + Django REST Framework (JWT)]
+        │
+        ├──> [Banco de Dados: PostgreSQL (Produção) / SQLite (Local)]
+        │       └──> Inclui tabela de cache (DatabaseCache)
+        │
+        └──> [ExchangeRateService]
+                ├──> 1. Cache no banco (DatabaseCache)
+                ├──> 2. AwesomeAPI (principal)
+                ├──> 3. Frankfurter API (reserva em caso de falha/429)
+                └──> 4. Contingência (última cotação válida ou USD_DEFAULT / EUR_DEFAULT)
 ```
 
 ### Endpoints principais (API própria)
@@ -135,8 +159,6 @@ O SubTracker utiliza uma arquitetura centralizada organizada em camadas claras. 
 | `DELETE` | `/api/subscriptions/{id}/` | Remover assinatura |
 | `POST` | `/api/subscriptions/{id}/shares/` | Vincular pessoa e definir rateio/divisão de custo |
 | `GET` | `/api/dashboard/summary/` | Retornar métricas financeiras consolidadas e cotações convertidas |
-
-Documentação completa: [A documentação interativa com Swagger/ReDoc será disponibilizada na Fase 2 do projeto.]
 
 ---
 
@@ -163,9 +185,18 @@ Documentação completa: [A documentação interativa com Swagger/ReDoc será di
 │   │   └── planejamento.md
 │   ├── prototipos/
 │   │   └── prototipos-identidade-visual.md
-│   └── seguranca/
-│       └── ...
-├── README.md
+│   └── visao/
+│       └── documento-de-visao.md
+├── src/
+│   └── subtracker/
+│       ├── assinaturas/
+│       ├── api/
+│       ├── subtracker/
+│       ├── static/
+│       ├── templates/
+│       └── manage.py
+├── requirements.txt
+└── README.md
 
 ```
 
@@ -186,47 +217,50 @@ Documentação completa: [A documentação interativa com Swagger/ReDoc será di
 
 ## 8. Como executar
 
-### Pré-requisitos
+### Execução local (desenvolvimento)
 
-- [Python 3.12 ou superior](https://www.python.org/downloads/)
-- [Git](https://git-scm.com/)
-
-### Passo a passo (execução local)
-
+**1. Clone o repositório e acesse a pasta do projeto:**
 ```bash
-# 1. Clonar o repositório
-git clone https://github.com/GustwvoB/Subtracker.git
-cd Subtracker
-
-# 2. Criar e ativar o ambiente virtual
-python -m venv venv
-venv\Scripts\activate          # Windows (PowerShell ou CMD)
-# source venv/bin/activate     # Linux / macOS
-
-# 3. Instalar as dependências
-pip install -r requirements.txt
-
-# 4. Entrar na pasta do projeto Django
-cd src/subtracker
-
-# 5. Criar o banco de dados
-python manage.py migrate
-
-# 6. Criar um administrador
-python manage.py createsuperuser
-
-# 7. Iniciar o servidor
-python manage.py runserver
+git clone <URL_DO_REPOSITORIO>
+cd <PASTA_DO_PROJETO>
 ```
 
-No Windows, se o comando `python` não for reconhecido, use `py` no lugar.
+**2. Crie e ative um ambiente virtual Python:**
+```bash
+python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Linux / macOS:
+source .venv/bin/activate
+```
 
-### Primeiro uso
+**3. Instale as dependências:**
+```bash
+pip install -r requirements.txt
+```
 
-1. Acesse `http://127.0.0.1:8000/admin/` com o administrador criado e **cadastre ao menos uma categoria** (por exemplo, Streaming, Estudos, Jogos). O banco novo começa sem categorias, e sem elas não é possível cadastrar assinaturas.
-2. Acesse `http://127.0.0.1:8000/register/` e crie sua conta de usuário.
-3. Entre em `http://127.0.0.1:8000/` e cadastre uma assinatura.
-4. Para testar a API, abra `http://127.0.0.1:8000/api/v1/docs/swagger/`, obtenha o token em `POST /api/v1/auth/token/` e use o botão **Authorize**.
+**4. Aplique as migrações e crie a tabela de cache no banco de dados:**
+```bash
+python src/subtracker/manage.py migrate
+python src/subtracker/manage.py createcachetable
+```
+
+**5. Aplique as migrações e crie a tabela de cache no banco de dados:**
+```bash
+python src/subtracker/manage.py runserver
+```
+
+### Produção no Render
+
+**Build Command:**
+```bash
+pip install -r requirements.txt && python src/subtracker/manage.py collectstatic --noinput && python src/subtracker/manage.py migrate && (python src/subtracker/manage.py createcachetable || true) && (python src/subtracker/manage.py createsuperuser --noinput || true)
+```
+
+**Start Command:**
+```bash
+gunicorn --chdir src/subtracker subtracker.wsgi:application
+```
 
 ---
 
@@ -234,17 +268,18 @@ No Windows, se o comando `python` não for reconhecido, use `py` no lugar.
 
 | Variável | Obrigatória | Descrição | Exemplo |
 | --- | --- | --- | --- |
-| `SECRET_KEY` | Sim | Chave secreta de segurança do Django | `django-insecure-1234567890abcdef` |
-| `DEBUG` | Sim | Modo de depuração (`True` em dev, `False` em produção) | `False` |
-| `DATABASE_URL` | Sim | String de conexão com o banco de dados PostgreSQL | `postgresql://user:senha@host:5432/subtracker_db` |
-| `ALLOWED_HOSTS` | Sim | Lista de domínios permitidos em produção | `subtracker.onrender.com,localhost,127.0.0.1` |
-| `USD_DEFAULT` | Não | Valor padrão de emergência para conversão de Dólar (BRL) | `5.50` |
-| `EUR_DEFAULT` | Não | Valor padrão de emergência para conversão de Euro (BRL) | `6.00` |
+| `SECRET_KEY` | Sim | Chave secreta de segurança do Django | `chave-secreta-producao` |
+| `DEBUG` | Sim | Modo de depuração (`False` em produção) | `False` |
+| `DATABASE_URL` | Sim | URL de conexão do banco de dados (`dj-database-url`) | `postgresql://usuario:senha@host:5432/banco` |
+| `ALLOWED_HOSTS` | Sim | Domínios/hosts permitidos | `subtracker-lugf.onrender.com,localhost,127.0.0.1` |
+| `USD_DEFAULT` | Não | Valor de contingência para Dólar (BRL) quando APIs falharem | `5.50` |
+| `EUR_DEFAULT` | Não | Valor de contingência para Euro (BRL) quando APIs falharem | `6.00` |
 
 ---
 
 ## 10. Testes
-> a preencher na Fase 2
+
+A validação funcional da aplicação e da integração externa foi realizada manualmente nos fluxos de cadastro/login de usuários, cadastro e consulta de assinaturas em BRL e USD, divisão de custos, geração de relatórios, acesso ao Django Admin para cadastro de categorias e verificação de logs e fallback de câmbio no ambiente publicado no Render.
 
 ---
 
@@ -254,10 +289,10 @@ No Windows, se o comando `python` não for reconhecido, use `py` no lugar.
 
 ### Declaração de uso
 
-- **Houve uso de IA neste projeto?** Sim, a inteligência artificial foi utilizada como ferramenta de apoio e consultoria técnica durante o planejamento e estruturação da documentação.
+- **Houve uso de IA neste projeto?** Sim, a inteligência artificial foi utilizada como ferramenta de apoio e consultoria técnica durante o desenvolvimento, deploy, revisão de código e estruturação da documentação.
 - **Ferramentas utilizadas:** Gemini e Claude.
-- **Finalidade:** Esclarecimento de dúvidas técnicas sobre a sintaxe do Django, auxílio na formatação de tabelas e listas em Markdown e apoio na organização visual do documento README.md.
-- **O que NÃO foi delegado à IA:** A concepção da ideia, a definição do problema, a regra de negócio do rateio de custos, o levantamento dos requisitos funcionais e não funcionais, a arquitetura do sistema e as decisões de modelagem de dados, todas elaboradas e validadas exclusivamente pelo grupo.
+- **Finalidade:** Apoio na configuração de deploy e variáveis de ambiente no Render, ajustes na resiliência da integração de câmbio e cache em banco, esclarecimento de dúvidas sobre Django e organização da documentação do projeto.
+- **O que NÃO foi delegado à IA:** A concepção da ideia, a definição do problema, a regra de negócio do rateio de custos, o levantamento dos requisitos funcionais e não funcionais, a arquitetura do sistema, a modelagem de dados e a validação das entregas do grupo.
 
 ---
 
@@ -265,8 +300,7 @@ No Windows, se o comando `python` não for reconhecido, use `py` no lugar.
 
 ### Branches
 
-- `main` — versão estável para avaliação
-- `develop` — integração do grupo *(opcional)*
+- `main` — versão principal publicada e avaliada
 - `feat/[nome]` — nova funcionalidade
 - `fix/[nome]` — correção de defeito
 - `docs/[nome]` — alterações só de documentação
@@ -276,17 +310,8 @@ No Windows, se o comando `python` não for reconhecido, use `py` no lugar.
 Uso de mensagens curtas e no imperativo:
 
 - `feat: adiciona cadastro de reservas`
-- `fix: corrige validação de data`
-- `docs: atualiza instruções de execução`
-
-### Passos sugeridos
-
-1. Criar uma branch a partir de `main`.
-2. Implementar e testar localmente.
-3. Abrir um *pull request* / *merge request* para revisão do grupo.
-4. Só então integrar à branch principal.
-
-**Issues e quadro de tarefas:** ...
+- `fix(assinaturas): adiciona API reserva e amplia pausa após falha de câmbio`
+- `docs: atualiza README com estado de produção e arquitetura`
 
 ---
 
@@ -295,21 +320,15 @@ Uso de mensagens curtas e no imperativo:
 | Versão | Data | Descrição |
 | --- | --- | --- |
 | `0.1.0` | 03/10/2026 | Documentação inicial e especificação do projeto (Fase 1) |
+| `1.0.0` | 06/12/2026 | Implementação completa, publicação no Render (https://subtracker-lugf.onrender.com), cache em banco, fallback de câmbio e atualização da documentação (Fase 2) |
 
 ---
 
 ## 14. Limitações e próximos passos
 
 ### Limitações Atuais
-- **Fase Inicial de Planeamento:** A aplicação encontra-se na fase de especificação e modelação, sem código-fonte funcional implementado até ao momento.
+- **Plano gratuito no Render:** A instância gratuita pode adormecer após período de inatividade, tornando a primeira requisição após pausa mais lenta, e APIs externas gratuitas podem aplicar limite de requisições (429 Too Many Requests), cenário tratado por cache no banco, API reserva e cotação de contingência.
 - **Conversão Simples de Moeda:** A conversão contempla apenas cotações diretas para Real (BRL), dependendo da disponibilidade da API externa (AwesomeAPI).
-
-### Próximos Passos (Fase 2)
-- Implementar a estrutura base do projeto Django e configurar o banco de dados PostgreSQL.
-- Desenvolver os modelos de dados (`User`, `Subscription`, `CostShare`) e as migrações iniciais.
-- Criar os endpoints da API RESTful com autenticação e validações de negócio.
-- Integrar a interface gráfica via Templates Django e Bootstrap para a gestão de assinaturas.
-- Configurar o pipeline de CI/CD via GitHub Actions e realizar o deploy em produção no Render.
 
 ---
 
@@ -330,6 +349,7 @@ Uso de mensagens curtas e no imperativo:
 - **Django Software Foundation.** *Django documentation (v5.0).* Disponível em: <https://docs.djangoproject.com/>.
 - **Django REST Framework.** *Django REST Framework documentation.* Disponível em: <https://www.django-rest-framework.org/>.
 - **AwesomeAPI.** *API de Cotações de Moedas.* Disponível em: <https://docs.awesomeapi.com.br/api-de-moedas>.
+- **Frankfurter API.** *Foreign exchange rates API.* Disponível em: <https://frankfurter.dev/>.
 - **Bootstrap.** *Bootstrap v5.3 Documentation.* Disponível em: <https://getbootstrap.com/docs/5.3/>.
 
 ### Contato
