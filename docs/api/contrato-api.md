@@ -12,11 +12,12 @@
   - **Leitura (`GET`):** relacionamentos (ex: `categoria`) são expandidos como objetos estruturados para facilitar o consumo pelo cliente frontend sem necessidade de requisições adicionais.
   - **Escrita (`POST`/`PUT`):** os relacionamentos aceitam apenas o ID da chave primária (ex: `id_categoria: 1`).
 - **Cálculo de Cota-Parte:** o campo `percentual_cota` da divisão de custos é calculado automaticamente pelo backend (100 ÷ número de pessoas vinculadas à assinatura, incluindo o próprio usuário dono), sendo recalculado a cada inclusão ou remoção de participante. Não é um campo aceito em requisições de escrita.
-- **Tratamento de Segurança:** tentativas de acesso a recursos de outros utilizadores retornam código `404 Not Found` em vez de `403 Forbidden`, para evitar confusão de dados.
+- **Tratamento de Segurança:** tentativas de acesso a recursos de outros usuários retornam código `404 Not Found` em vez de `403 Forbidden`, para evitar confusão de dados.
 - **Padrão de Respostas de Erro:**
   ```json
   { "detail": "Mensagem explicativa do erro ou campos inválidos." }
   ```
+- **Conversão Cambial e Contingência:** valores em moedas estrangeiras (`USD` e `EUR`) são convertidos para `BRL` no backend via serviço de câmbio com `DatabaseCache`, AwesomeAPI, Frankfurter API (reserva) e cotação de contingência quando necessário.
 
 ## 2. Tabela Resumo dos Endpoints Expostos
 
@@ -32,15 +33,15 @@
 | Divisão de Custos | POST | `/api/v1/assinaturas/{id}/divisoes/` | Vincula uma pessoa cadastrada à assinatura; cota-parte calculada automaticamente (UC09). | JWT |
 | Divisão de Custos | DELETE | `/api/v1/assinaturas/{id}/divisoes/{id_divisao}/` | Remove o vínculo de divisão de custos entre uma pessoa e a assinatura (UC09). | JWT |
 | Categorias | GET | `/api/v1/categorias/` | Lista as categorias disponíveis no sistema. | JWT |
-| Pessoas Vinculadas | GET | `/api/v1/pessoas-vinculadas/` | Lista os contactos/pessoas vinculadas criados pelo utilizador. | JWT |
+| Pessoas Vinculadas | GET | `/api/v1/pessoas-vinculadas/` | Lista os contatos/pessoas vinculadas criados pelo utilizador. | JWT |
 | Pessoas Vinculadas | POST | `/api/v1/pessoas-vinculadas/` | Cadastra uma nova pessoa vinculada à conta do utilizador. | JWT |
 | Dashboard / Totais | GET | `/api/v1/dashboard/resumo/` | Retorna os indicadores consolidados de gastos do utilizador (UC08). | JWT |
 
 ## 3. Detalhamento dos Endpoints e Exemplos JSON
 
-### 3.1. Autenticação — Obtenção de Token JWT
+### 3.1. Autenticação — Obtenção e Renovação de Token JWT
 
-- **Endpoint:** `POST /api/v1/auth/token/`
+- **Endpoint:** `POST /api/v1/auth/token/` (renovação em `POST /api/v1/auth/token/refresh/`)
 - **Autenticação:** Nenhuma (Pública).
 
 **Requisição**
@@ -98,9 +99,9 @@
 }
 ```
 
-### 3.3. Cadastrar Assinatura (Escrita com ID Referencial)
+### 3.3. Cadastrar e Atualizar Assinatura (Escrita com ID Referencial)
 
-- **Endpoint:** `POST /api/v1/assinaturas/`
+- **Endpoints:** `POST /api/v1/assinaturas/` e `PUT /api/v1/assinaturas/{id}/`
 - **Autenticação:** Requer JWT (`Authorization: Bearer <access_token>`).
 
 **Requisição**
@@ -133,9 +134,10 @@
 
 ### 3.4. Vincular Pessoa a uma Assinatura (UC09 — Divisão de Custos)
 
-- **Endpoint:** `POST /api/v1/assinaturas/{id}/divisoes/`
+- **Endpoint:** `DELETE /api/v1/assinaturas/{id}/`
 - **Autenticação:** Requer JWT (`Authorization: Bearer <access_token>`).
-- **Observação:** o campo `percentual_cota` não é enviado pelo cliente — o backend calcula automaticamente a parte igual entre todos os participantes vinculados à assinatura.
+- **Resposta de Sucesso:** `204 No Content`.
+- **Observação:** o campo `percentual_cota` não é enviado pelo cliente, o backend calcula automaticamente a parte igual entre todos os participantes vinculados à assinatura.
 
 **Requisição**
 ```json
@@ -196,8 +198,8 @@
 | `204 No Content` | Sem Conteúdo | Retornado após a exclusão de um recurso ou vínculo (`DELETE`). |
 | `400 Bad Request` | Requisição Inválida | Falhas de validação nos dados enviados (ex: `valor <= 0`). |
 | `401 Unauthorized` | Não Autorizado | Token ausente, expirado ou inválido no cabeçalho HTTP. |
-| `404 Not Found` | Não Encontrado | Recurso inexistente ou pertencente a outro utilizador. |
+| `404 Not Found` | Não Encontrado | Recurso inexistente ou pertencente a outro usuário. |
 
 ## 5. Escopo Deliberado
 
-- O **relatório de gastos (UC11)** é disponibilizado apenas pela interface web, não possuindo endpoint próprio na API REST — decisão consciente do grupo para manter a API focada nos dados estruturados do dashboard/resumo.
+- O **relatório de gastos (UC11)** é disponibilizado apenas pela interface web, não possuindo endpoint próprio na API REST. Decisão consciente do nosso grupo para manter a API focada nos dados estruturados do dashboard/resumo.

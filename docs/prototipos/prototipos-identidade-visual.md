@@ -3,60 +3,63 @@
 ## 1. Nome do Projeto e Proposta Visual
 
 - **Nome Oficial:** SubTracker.
-- **Proposta Visual:** Dashboard Clean & Tech SaaS. A interface prioriza o minimalismo funcional com fundo claro (para legibilidade no dia a dia), cartões de resumo com cantos arredondados, contrastes marcantes nos call-to-actions (CTAs) e gráficos limpos para visualização rápida de custos e vencimentos.
-- **Ferramenta de Prototipagem:** Figma.
+- **Proposta Visual:** Dashboard Dark SaaS com estética limpa e funcional. A interface utiliza fundo escuro em grafite para reduzir fadiga visual, cartões de resumo com cantos arredondados e bordas sutis, botões de ação em índigo com destaque em turquesa e visualização clara de gastos, vencimentos, categorias e relatórios (com adaptação para impressão clara via `@media print`).
+- **Ferramenta de Prototipagem:** Figma (com evolução visual consolidada na implementação em `subtracker.css` e templates Bootstrap 5).
 
 ## 2. Paleta de Coress
 
-A paleta combina o Roxo (tecnologia, gestão moderna de SaaS/assinaturas) com o Azul (confiança e estabilidade financeira), acompanhados de tons neutros que ajudam a manter um visual equilibrado e agradável.
+A paleta combina o **Índigo** (ações principais, foco e item ativo do menu) e o **Turquesa** (subtítulos, acentos e destaques visuais) sobre superfícies escuras em grafite, com cores semânticas para status e alertas.
 
-| Aplicação / Função | Cor         | Código Hex | Uso                                                                             |
-| ------------------ | ----------- | ---------- | ------------------------------------------------------------------------------- |
-| Primária           | Roxo        | `#6C5CE7`  | Usado em botões, links e elementos de destaque.                                 |
-| Secundária         | Azul escuro | `#2D3436`  | Utilizado em títulos, cabeçalhos e alguns elementos da interface.               |
-| Fundo              | Cinza claro | `#F8F9FA`  | Cor utilizada no fundo principal das telas.                                     |
-| Cards e tabelas    | Branco      | `#FFFFFF`  | Usado como fundo dos cards, tabelas e janelas.                                  |
-| Texto              | Grafite     | `#1E293B`  | Utilizado nos textos, valores e informações principais.                         |
-| Alerta             | Laranja     | `#E17055`  | Indica assinaturas próximas do vencimento ou situações que precisam de atenção. |
-| Sucesso            | Verde       | `#00B894`  | Indica assinaturas ativas, pagamentos realizados e outras situações concluídas. |
+| Aplicação / Função | Cor | Código / Variável CSS | Uso |
+| --- | --- | --- | --- |
+| Primária | Índigo | `#7C6CF0` (`--cor-primaria`) | Botões principais, foco e estado ativo; hover em `#6655E0` (`--cor-primaria-escura`) e realces em `#A296FA` (`--cor-primaria-clara`). |
+| Acento / Destaque | Turquesa | `#2DD4BF` (`--cor-acento`) | Subtítulos em caixa alta, realces de links/ações e cor de destaque em `"Tracker"`. |
+| Títulos / Cabeçalhos | Branco suave | `#F8FAFC` (`--cor-secundaria`) | Títulos (`h1`–`h6`), marca e textos em destaque. |
+| Fundo principal | Grafite escuro | `#191C24` (`--cor-fundo`) | Fundo base da aplicação (`body`). |
+| Cards, menu e navbar | Grafite médio | `#222631` (`--cor-superficie`) | Cards, barra lateral (`sidebar`), barra superior e rodapé. |
+| Inputs e superfícies elevadas | Cinza ardósia escuro | `#2B303E` (`--cor-superficie-alta`) | Campos de formulário, hover de itens e ações secundárias. |
+| Bordas | Cinza translúcido | `rgba(203, 213, 225, 0.14)` (`--cor-borda`) | Divisórias, contornos de cards, inputs e menus. |
+| Texto principal | Cinza claro | `#E6EAF0` (`--cor-texto`) | Textos gerais e valores da interface. |
+| Texto secundário / legendas | Cinza azulado | `#9CA6B8` (`--cor-texto-suave`) | Descrições, placeholders, subtítulos e metadados. |
+| Alerta | Âmbar | `#F59E0B` (`--cor-alerta`) | Destaques de vencimentos próximos (`alerta-vencimento`). |
+| Sucesso | Esmeralda | `#10B981` (`--cor-sucesso`) | Indicadores de status ativo e confirmações. |
+
+*(Nota: na impressão/exportação do relatório via `@media print`, o estilo converte o fundo para branco `#FFFFFF` e os textos para tons escuros para facilitar a leitura impressa/PDF).*
 
 ## 3. Tipografia
 
-Utilização do ecossistema gratuito Google Fonts, garantindo alta legibilidade e suporte nativo em navegadores web e ferramentas de prototipagem como Figma.
+Utilização do ecossistema gratuito Google Fonts, garantindo legibilidade em telas web e consistência tipográfica:
 
-- **Fonte Primária (Títulos e Destaques):** `Poppins` (Semibold / Bold)
-  - Aplicação: Títulos de páginas (H1, H2), numéricos de destaques no Dashboard (métricas financeiras) e botões de ação principal.
-- **Fonte Secundária (Texto de Corpo e Tabelas):** `Inter` (Regular / Medium)
-  - Aplicação: Formulários, dados de tabelas, rótulos de filtros, menus laterais e descrições.
+- **Fonte Primária (Títulos e Destaques):** `Poppins` (peso 600).
+  - **Aplicação:** Títulos de páginas (`h1` a `h6`), marca na barra/menu e destaques estruturais.
+- **Fonte Secundária (Texto de Corpo e Tabelas):** `Inter`.
+  - **Aplicação:** Corpo da página, formulários, filtros, tabelas, métricas e descrições.
 
 ## 4. Logotipo e Assinatura Visual
 
-- **Conceito da Marca:** um símbolo minimalista composto pela sobreposição de duas camadas estilizadas (representando a gestão de assinaturas recorrentes) formando a letra "S", acompanhado do logotipo em texto (`Poppins Bold`).
+- **Conceito da Marca:** Símbolo estilizado associado à gestão de assinaturas recorrentes acompanhado da assinatura tipográfica **SubTracker**, com `"Sub"` em tom claro e `"Tracker"` em turquesa (`#2DD4BF`).
 - **Variantes de Aplicação:**
-  1. **Principal (Horizontal):** ícone em Roxo (`#6C5CE7`) + texto "Sub" em Grafite (`#1E293B`) e "Tracker" em Roxo (`#6C5CE7`). Utilizado na barra de navegação superior/lateral.
-  2. **Monocromática:** versão em Branco Puro (`#FFFFFF`) para aplicação sobre fundos escuros ou cabeçalhos contrastantes.
-  3. **Favicon / Ícone Simplificado:** apenas o símbolo estilizado em "S" para abas do navegador e ícones de atalho.
+  1. **Principal (Barra Superior / Menu Lateral):** Símbolo gráfico + assinatura **SubTracker** exibida no topo das telas públicas e no menu lateral da área autenticada.
+  2. **Monocromática / Impressão:** Adaptação de contraste para impressão e exportação de relatório em PDF (`@media print`).
+  3. **Ícone / Favicon:** Versão reduzida do símbolo gráfico para identificação rápida na aba do navegador.
 
-## 5. Mapeamento dos Protótipos de Telas Essenciais
+## 5. Mapeamento das Telas Implementadas e Protótipos
 
-Para observar os fluxos centrais do sistema, definiu-se a prototipagem interativa no Figma das 5 telas centrais:
+1. **Tela 1 — Autenticação (Login e Cadastro):**
+   Cartão centralizado sobre fundo escuro com campos de e-mail e senha, botão de ação principal em índigo e acesso ao cadastro de nova conta.
 
-1. **Tela 1 — Autenticação (Login e Cadastro / UC01 e UC02):**
-   Layout centralizado com formulário limpo, campos para e-mail/senha, validações visuais de erro e botão de ação primário em Roxo (`#6C5CE7`).
+2. **Tela 2 — Dashboard Principal (Visão Geral Financeira):**
+   Resumo com gasto mensal e anual estimado (incluindo exibição de *"Sua parte"*), quantidade de assinaturas ativas, blocos de *"Vencem nos próximos 7 dias"* e *"Períodos de teste terminando"*, gráfico/barras de *"Gasto mensal por categoria"* e atalho para o relatório completo.
 
-2. **Tela 2 — Dashboard Principal (Visão Geral Financeira / UC08):**
-   Cards no topo com o total gasto no mês (R$), total de assinaturas ativas e conversão automatizada de moedas estrangeiras em Reais (USD/EUR). Gráfico de gastos por categoria e lista das próximas assinaturas com vencimento iminente.
+3. **Tela 3 — Gerenciamento de Assinaturas (Listagem, Busca e Filtros):**
+   Listagem com busca por nome de serviço, filtros por categoria e vencimento, botão `"+ Nova assinatura"`, badges de status (como `Free trial`), exibição de moeda (`BRL`, `USD`, `EUR`), ciclo (`Mensal`, `Anual`), vencimento e ações (`Ver`, `Editar`, `Excluir`).
 
-3. **Tela 3 — Gerenciamento de Assinaturas (Listagem e Busca / UC07):**
-   Tabela organizada contendo ícone do serviço, nome da assinatura, valor, moeda, categoria, data de vencimento e status. Barra de pesquisa em tempo real e filtros dinâmicos por categoria/status.
+4. **Tela 4 — Formulário de Cadastro / Edição de Assinatura:**
+   Formulário para criar ou editar assinaturas com serviço, categoria, valor, moeda, ciclo de cobrança, data de vencimento, opção de período de teste e divisão de custos com pessoas vinculadas.
 
-4. **Tela 4 — Formulário de Cadastro/Edição de Assinatura (UC04 e UC05):**
-   Modal ou tela dedicada com campos estruturados: Nome do serviço, Categoria (Select), Valor, Moeda (`BRL`, `USD`, `EUR`), Ciclo de Cobrança (Mensal/Anual) e Data de Vencimento.
+5. **Tela 5 — Relatório de Gastos e Divisão de Custos:**
+   Relatório com filtros por período e categoria, opção de impressão/PDF, resumo com total mensal, *"Sua parte"*, total de assinaturas e maior gasto, além do detalhamento por categoria com `TOTAL (R$)` e `SUA PARTE (R$)` e gerenciamento da divisão de custos das assinaturas.
 
-5. **Tela 5 — Divisão de Custos / Pessoas Vinculadas (UC09):**
-   Interface visual permitindo selecionar uma assinatura (ex: Netflix Family) e cadastrar pessoas, com a parte calculada e exibida automaticamente para cada participante.
+## 6. Protótipo
 
-
-   ## 6. Protótipo
-
-   **Link do Protótipo criado no Figma:** https://skip-sienna-80020486.figma.site/
+**Link do Protótipo criado no Figma:** https://skip-sienna-80020486.figma.site/

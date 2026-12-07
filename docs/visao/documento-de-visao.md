@@ -29,7 +29,7 @@ Desenvolver uma aplicação web para centralizar, gerenciar e dar visibilidade a
 - **Alertas Visuais no Dashboard** *(dor: esquecimento)*: exibir alertas destacados no painel principal indicando assinaturas com vencimento nos próximos dias e períodos de teste (free trial) prestes a expirar.
 - **Visão Geral e Totalizadores** *(dor: acúmulo invisível)*: Uma tela principal que mostra o gasto mensal e anual em um só lugar, permitindo enxergar exatamente para onde o dinheiro está indo.
 - **Divisão de Custos com Terceiros** *(dor: divisão de contas)*: permitir o vínculo de outras pessoas a uma assinatura cadastrada, calculando automaticamente a parte de cada um para facilitar o controle de pagamentos compartilhados.
-- **Suporte a Múltiplas Moedas** *(dor: oscilação de câmbio)*: permitir o cadastro de assinaturas internacionais em moedas estrangeiras (como USD), consultando uma API externa de câmbio para obter o valor atual aproximado em BRL no momento da visualização.
+- **Suporte a Múltiplas Moedas** *(dor: oscilação de câmbio)*: permitir o cadastro de assinaturas internacionais em moedas estrangeiras (`USD` e `EUR`), buscando cotações com cache no banco (`DatabaseCache`), AwesomeAPI, Frankfurter API de reserva e contingência quando necessário para exibir valores estimados em `BRL` sem quebrar a tela.
 
 ## 4. Público-Alvo
 
@@ -49,8 +49,8 @@ Desenvolver uma aplicação web para centralizar, gerenciar e dar visibilidade a
 - **Gestão de Assinaturas (CRUD Completo):** cadastro, visualização, edição e exclusão de assinaturas e gastos recorrentes (nome, valor, moeda, ciclo de cobrança, categoria, data de vencimento e status).
 - **Dashboard Financeiro e Alertas Visuais:** painel principal apresentando o valor total consolidado dos gastos (mensal/anual), total por categoria e destaques visuais para renovações próximas e prazos de teste (free trial) a vencer.
 - **Divisão Simples de Custos:** funcionalidade para vincular nome/e-mail de terceiros à assinatura e calcular a parte individualmente de cada pessoa (controle apenas informativo de quem divide a conta).
-- **Conversão Estimada de Câmbio:** suporte ao cadastro em moeda estrangeira (ex: USD), consultando uma API externa de cotação para obter o valor atual aproximado em BRL(REAL) no momento da visualização da assinatura, sem histórico.
-- **Busca, Filtros e Relatório:** consulta de assinaturas por nome, status ou categoria, além da geração/exibição de relatórios demonstrativos de gastos.
+- **Conversão Estimada de Câmbio:** suporte ao cadastro em moeda estrangeira (`USD` e `EUR`), utilizando serviço de câmbio com `DatabaseCache` (1 hora), AwesomeAPI, Frankfurter API como reserva, pausa de 300s após falha e contingência (`USD_DEFAULT` e `EUR_DEFAULT` / última cotação válida) para obter o valor atual aproximado em `BRL` na visualização, sem histórico.
+- **Busca, Filtros e Relatório:** consulta de assinaturas por nome, categoria ou vencimento, além da geração, visualização e impressão/exportação em PDF do relatório de gastos.
 - **API REST Própria:** endpoints REST para consulta e consumo dos dados das assinaturas e totais.
 
 ### Fora do Escopo
@@ -80,41 +80,40 @@ Desenvolver uma aplicação web para centralizar, gerenciar e dar visibilidade a
 - **Aplicação web:** https://subtracker-lugf.onrender.com
 - **Painel administrativo Django:** https://subtracker-lugf.onrender.com/admin
 - **Documentação da API REST:** https://subtracker-lugf.onrender.com/api/v1/docs/swagger/
-- **Regra de segurança:** credenciais administrativas, chaves e tokens não devem ser armazenados neste repositório.
+- **Regra de segurança:** credenciais administrativas, chaves, tokens e arquivos `.env` não devem ser armazenados neste repositório.
 
-## 8. Premissas
+## 9. Premissas
 
-- **Disponibilidade da API Externa:** assume-se que a API pública de cotação de moedas (ex: AwesomeAPI) permanecerá gratuita, estável e acessível via HTTPS durante o ciclo de desenvolvimento e apresentação do projeto.
+- **Disponibilidade da API Externa:** assume-se que as APIs públicas de cotação de moedas (como AwesomeAPI e Frankfurter API) permanecerão acessíveis via HTTPS durante o uso e a apresentação do projeto, com mecanismos locais de cache e contingência caso ocorram falhas ou limites de requisição.
 - **Acesso do Usuário:** assume-se que os usuários finais possuem conexão com a internet e utilizam navegadores web modernos com suporte a JavaScript (Google Chrome, Firefox, Edge, Safari).
 - **Dados Fictícios de Teste:** assume-se que os dados cadastrados na aplicação durante os testes e demonstrações serão fictícios ou inseridos manualmente pelos próprios usuários para fins de avaliação.
 
-## 9. Riscos Iniciais e Ações de Mitigação
+## 10. Riscos Iniciais e Ações de Mitigação
 
-1. **Risco Técnico — Indisponibilidade ou oscilação da API externa de câmbio**
-   - *Impacto:* erro ou lentidão ao carregar as assinaturas que dependem de conversão em moeda estrangeira.
-   - *Mitigação:* implementar tratamento de exceções (try/except) nas chamadas HTTP com um valor de câmbio fallback (cotação padrão pré-definida) caso a API externa não responda a tempo.
+1. **Risco Técnico — Indisponibilidade ou rate limit (`429`) da API externa de câmbio**
+  - *Impacto:* lentidão, bloqueio temporário por excesso de requisições ou falha ao converter assinaturas em `USD` e `EUR`.
+  - *Mitigação:* utilizar `DatabaseCache` no banco de dados, fallback para a Frankfurter API, pausa controlada de 300s após falha e contingência (`USD_DEFAULT` / `EUR_DEFAULT` ou última cotação válida) para manter a página funcionando sem erro `500`.
 2. **Risco de Escopo — Aumento indevido do escopo (Scope Creep)**
-   - *Impacto:* tentativa de adicionar funcionalidades complexas (ex: envio de e-mails, gráficos temporais) comprometendo o prazo de entrega.
-   - *Mitigação:* manter rigorosamente os limites definidos na seção "Fora do Escopo" e registrar ideias extras apenas na seção de melhorias futuras (Roadmap).
+  - *Impacto:* tentativa de adicionar funcionalidades complexas (ex.: envio de e-mails, gráficos temporais) comprometendo o prazo de entrega.
+  - *Mitigação:* manter rigorosamente os limites definidos na seção "Fora do Escopo" e registrar ideias extras apenas na seção de melhorias futuras (Roadmap).
 3. **Risco de Equipe — Desalinhamento na divisão de tarefas ou atraso em entregas individuais**
-   - *Impacto:* acúmulo de tarefas na reta final das entregas das fases do projeto.
-   - *Mitigação:* realizar reuniões semanais de alinhamento, utilizar um quadro Kanban (como GitHub Projects) para acompanhamento transparente das tarefas e definir prazos internos anteriores à data limite do professor.
+  - *Impacto:* acúmulo de tarefas na reta final das entregas das fases do projeto.
+  - *Mitigação:* realizar reuniões de alinhamento, utilizar um quadro Kanban (como GitHub Projects) para acompanhamento das tarefas e revisar documentação, deploy e segurança antes da entrega final.
 
-## 10. Critérios de Sucesso
+## 11. Critérios de Sucesso
 
 ### Critérios Acadêmicos e Técnicos
 
-- **Deploy e Acessibilidade:** aplicação web publicada em servidor de hospedagem (ex: Render/Railway) e acessível publicamente via HTTPS até a data final da apresentação.
-- **API REST Própria:** endpoints REST próprios (Django REST Framework) respondendo corretamente às requisições com os códigos de status HTTP adequados (ex: `200 OK`, `201 Created`, `400 Bad Request`, `404 Not Found`).
-- **Consumo de API Externa e Resiliência:** integração funcional com a API de câmbio (ex: AwesomeAPI) para buscar cotações em tempo real ao carregar a página, possuindo tratamento de erros e valor de fallback para evitar a queda da aplicação em caso de indisponibilidade externa.
-- **Análise de Segurança (SAST/DAST):** execução e documentação das etapas de análise estática e dinâmica de segurança conforme exigido na especificação do projeto.
-- **Qualidade de Código e Repositório:** repositório no GitHub estruturado segundo o template fornecido, sem exposição de credenciais ou segredos em código público (utilização estrita de `.env`).
+- **Deploy e Acessibilidade:** aplicação web publicada no Render e acessível publicamente via HTTPS (`https://subtracker-lugf.onrender.com`) com `DEBUG=False`, `WhiteNoise` e PostgreSQL até o encerramento da avaliação.
+- **API REST Própria:** endpoints REST próprios (Django REST Framework com autenticação JWT e documentação Swagger) respondendo às requisições com os códigos de status HTTP adequados (ex.: `200 OK`, `201 Created`, `204 No Content`, `400 Bad Request`, `401 Unauthorized`, `404 Not Found`).
+- **Consumo de API Externa e Resiliência:** integração funcional com cotações de `USD` e `EUR` para `BRL`, utilizando `DatabaseCache`, AwesomeAPI, Frankfurter API de reserva, pausa de 300s após falha e contingência para evitar a queda da aplicação.
+- **Análise de Segurança (SAST/DAST):** execução e documentação das etapas de análise estática e dinâmica de segurança no repositório conforme exigido na especificação do projeto.
+- **Qualidade de Código e Repositório:** repositório no GitHub estruturado segundo o template fornecido, sem exposição de credenciais, segredos, tokens ou `.env`.
 
 ### Critérios Funcionais e de Produto
 
-- **Fluxo de Gestão de Assinaturas (CRUD Completo):** usuário consegue cadastrar, visualizar, editar, filtrar e excluir uma assinatura, com as mudanças aparecendo na hora na tela.
-- **Consolidação Financeira no Dashboard:** cálculo automático e correto do valor total gasto no mês e no ano no painel principal, incluindo o somatório de diferentes categorias.
-- **Visibilidade de Vencimentos e Testes:** destaque visual claro no dashboard para assinaturas com vencimento nos próximos 7 dias e alertas para períodos de teste (free trial) prestes a expirar.
-- **Divisão Transparente de Custos:** ao vincular terceiros a uma assinatura, a plataforma calcula e exibe de forma precisa a parte individual de cada participante.
-- **Relatório Demonstrativo:** geração e visualização de relatório demonstrativo de gastos com dados filtrados por categoria ou período.
-
+- **Fluxo de Gestão de Assinaturas (CRUD Completo):** usuário consegue cadastrar, visualizar, editar, filtrar e excluir uma assinatura, com as mudanças refletidas imediatamente na interface.
+- **Consolidação Financeira no Dashboard:** cálculo automático e correto do valor total gasto no mês e no ano (e respectiva parte do usuário) no painel principal, incluindo o somatório por categoria.
+- **Visibilidade de Vencimentos e Testes:** destaque visual claro no dashboard para assinaturas com vencimento nos próximos 7 dias e alertas para períodos de teste (`free trial`) prestes a expirar.
+- **Divisão Transparente de Custos:** ao vincular terceiros a uma assinatura, a plataforma calcula e exibe a parte individual de cada participante.
+- **Relatório Demonstrativo:** geração, visualização e impressão/exportação em PDF de relatório de gastos com filtros por categoria ou período.

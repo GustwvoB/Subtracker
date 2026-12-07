@@ -4,10 +4,10 @@
 
 | Integrante | Camada Técnica / Responsabilidade | Principais Entregáveis |
 | --- | --- | --- |
-| Gustavo Oliveira | Liderança & Backend/Integrações | Configuração do Django, modelos de dados (Models), integração com a AwesomeAPI (ExchangeRateService + Cache) e deploy no Render. |
-| Membro 2 | Frontend & UI/UX | Templates HTML5/Bootstrap 5, responsividade, componentes visuais das 5 telas e integração com as views do Django. |
-| Membro 3 | API REST & Regras de Negócio | Endpoints no Django REST Framework (DRF), autenticação JWT/Bearer, validações do rateio (Opção A) e serializadores. |
-| Membro 4 | Segurança, Testes & QA | Testes unitários/integração (pytest/unittest), relatórios de análise estática/dinâmica (SAST/DAST) e documentação final. |
+| Gustavo Barbosa | Liderança & Backend | Arquitetura Django, modelos de dados, integração de câmbio (`ExchangeRateService`), API REST e deploy no Render. |
+| Fred Gabriel | Frontend & UI/UX | Templates HTML5/Bootstrap 5, responsividade, identidade visual das telas e integração com as views do Django. |
+| Lucas de Jesus | Banco de Dados & Modelagem | Modelagem relacional, PostgreSQL/`DatabaseCache`, migrações e consistência dos dados. |
+| Giovani Silva | Testes, Segurança & Documentação | Documentação do projeto, evidências e relatórios de análise estática/dinâmica (SAST/DAST) e apoio à validação. |
 
 ## 2. Cronograma e Marcos (Milestones)
 
@@ -28,18 +28,18 @@
 
 ## 3. Backlog / Lista de Tarefas (Fase 2)
 
-1. **Configuração Inicial:** setup do projeto Django, ficheiro `.env` e ligação ao PostgreSQL.
+1. **Configuração Inicial:** setup do projeto Django, arquivo `.env` e conexão ao PostgreSQL.
 2. **Modelagem de Dados:** criação das entidades `Usuario`, `Categoria`, `Assinatura`, `PessoaVinculada` e `DivisaoAssinatura` com migrações.
-3. **Autenticação de Usuários:** fluxos de registo, login, logout e controlo de acesso.
+3. **Autenticação de Usuários:** fluxos de registro, login, logout e controle de acesso.
 4. **CRUD de Assinaturas:** formulários e telas de gestão de assinaturas recorrentes.
-5. **Integração Câmbio (AwesomeAPI):** serviço de consulta com fallback e `LocMemCache` (1 hora).
+5. **Integração Câmbio (`ExchangeRateService`):** serviço de consulta com `DatabaseCache` (1 hora), AwesomeAPI, Frankfurter API de reserva, pausa de 300s após falha e contingência (`USD_DEFAULT`/`EUR_DEFAULT`).
 6. **Módulo de Rateio de Custos:** funcionalidade de vinculação de pessoas e cálculo automatizado de frações de custo.
 7. **Dashboard Financeiro:** totais consolidados, conversão visual BRL e alertas de vencimento.
 8. **API REST própria:** serializadores, autenticação JWT/Bearer e documentação interativa.
-9. **Testes & Qualidade:** testes de modelos, visões e endpoints de API.
-10. **Segurança & Deploy:** execução de relatórios SAST/DAST e implantação no Render.
+9. **Segurança (SAST/DAST):** execução das análises estática e dinâmica, interpretação dos achados, correções e elaboração do relatório de segurança.
+10. **Deploy & Entrega Final:** implantação no Render com HTTPS, `DEBUG=False`, variáveis de ambiente configuradas, revisão da documentação e publicação da tag final.
 
-### 6. Ambiente publicado
+### Ambiente publicado
 
 - **Aplicação web:** https://subtracker-lugf.onrender.com
 - **Admin Django:** https://subtracker-lugf.onrender.com/admin
@@ -48,13 +48,13 @@
 ## 4. Estratégia de Execução e Comunicação
 
 - **Metodologia:** Kanban adaptado através do GitHub Projects, com colunas `Backlog`, `In Progress`, `Review/PR` e `Done`.
-- **Controlo de Código (Git):** padrão GitFlow simples com branch `main` protegida, desenvolvimento em branches por funcionalidade (`feat/...`) e necessidade de pelo menos 1 aprovação via Pull Request.
+- **controle de Código (Git):** padrão GitFlow simples com branch `main` protegida, desenvolvimento em branches por funcionalidade (`feat/...`) e necessidade de pelo menos 1 aprovação via Pull Request.
 
 ## 5. Matriz de Gestão de Riscos
 
 | Risco Mapeado | Impacto | Mitigação / Plano de Ação | Responsável pelo Monitoramento |
 | --- | --- | --- | --- |
-| Indisponibilidade da API de Cotação | Alto | Utilização do `LocMemCache` interno e variáveis estáticas de fallback (`USD_DEFAULT`/`EUR_DEFAULT`). | Gustavo Oliveira |
-| Atrasos na Integração Frontend/Backend | Médio | Contrato de API bem definido antecipadamente na Fase 1. | Fred Gabriel |
-| Atraso no Deploy / Instabilidade no Render | Médio | Configuração do ambiente no Render realizada no início do Marco 4 (com antecedência). | Lucas de Jesus |
-| Conflitos de Versão no Git | Baixo | Divisão estrita por camadas técnicas e obrigatoriedade de Pull Requests isolados. | Giovani Silva |
+| Indisponibilidade ou rate limit (`429`) da API de Cotação | Alto | Uso de `DatabaseCache`, Frankfurter API de reserva, pausa de 300s após falha e contingência (`USD_DEFAULT`/`EUR_DEFAULT`). | Gustavo Barbosa |
+| Atrasos na Integração Frontend/Backend | Médio | Contrato de API definido na Fase 1 e alinhamento contínuo entre telas e endpoints. | Fred Gabriel |
+| Atraso no Deploy / Instabilidade no Render | Médio | Configuração antecipada no Render com `gunicorn`, `WhiteNoise`, PostgreSQL e variáveis de ambiente. | Lucas de Jesus |
+| Conflitos de Versão ou Falhas de Segurança | Médio | Branches isoladas, Pull Requests, revisão documental e análises SAST/DAST com correções priorizadas. | Giovani Silva |
